@@ -86,12 +86,12 @@ var lang=/^fr/i.test(navigator.language||"")?"fr":"en",view="home",tab="a",sel=0
 function t(k){return S[lang][k]}
 function say(x){try{var u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function tr(i){return L[i][lang=="fr"?4:5]}
-function top(back){return '<div class="top">'+(back?'<button class="back" data-a="home">← '+t("home")+'</button>':'<span></span>')+'<div class="lang"><button data-l="fr" class="'+(lang=="fr"?"on":"")+'">FR</button><button data-l="en" class="'+(lang=="en"?"on":"")+'">EN</button></div></div>'}
+function hdr(back){return '<div class="top">'+(back?'<button class="back" data-a="home">← '+t("home")+'</button>':'<span></span>')+'<div class="lang"><button data-l="fr" class="'+(lang=="fr"?"on":"")+'">FR</button><button data-l="en" class="'+(lang=="en"?"on":"")+'">EN</button></div></div>'}
 function render(){document.documentElement.lang=lang;var c=view=="home"?COL[0]:COL[parseInt(view)-1];app.style.setProperty("--c",c);
-if(view=="home"){var h=top(0)+'<div class="hero"><div class="ar">أَتَعَلَّمُ العَرَبِيَّةَ</div><h1>'+(lang=="fr"?"J’apprends l’arabe":"I learn Arabic")+'</h1><p>'+t("sub")+'</p></div><div class="note">'+t("note")+'</div><div class="levels">';
+if(view=="home"){var h=hdr(0)+'<div class="hero"><div class="ar">أَتَعَلَّمُ العَرَبِيَّةَ</div><h1>'+(lang=="fr"?"J’apprends l’arabe":"I learn Arabic")+'</h1><p>'+t("sub")+'</p></div><div class="note">'+t("note")+'</div><div class="levels">';
 for(var i=0;i<6;i++){h+='<button class="lv" style="--c:'+COL[i]+'" '+(i?"disabled":'data-v="1"')+'>'+(i?"<i>🔒</i>":"")+'<span>'+t("lvl")+'</span><b>'+(i+1)+'</b><small>'+AGE[i]+' '+t("yrs")+'</small>'+(i?'<small>'+t("soon")+'</small>':"")+'</button>'}
 app.innerHTML=h+'</div>';return}
-var h=top(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
+var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
 if(tab=="a"){var d=L[sel],lc=LC[sel%4];h+='<div class="det" style="--lc:'+lc+'"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(sel)+'</div></div><button class="say" data-s="'+sel+'">'+t("say")+'</button></div><p class="hint">'+t("tap")+'</p><div class="grid">';
 L.forEach(function(x,i){h+='<button data-i="'+i+'" style="--lc:'+LC[i%4]+'" class="'+(i==sel?"on":"")+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'});h+='</div>'}
 if(tab=="t"){h+='<p class="hint">'+t("tr")+'</p><div class="pad" style="--lc:'+LC[tsel%4]+'"><div class="g ar">'+L[tsel][0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn o" data-n="-1">→</button><button class="btn" id="clr">'+t("clr")+'</button><button class="btn o" data-n="1">←</button></div>'}
