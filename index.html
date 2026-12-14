@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>J’apprends l’arabe</title>
-<meta name="claude:search" content="Jeu éducatif gratuit pour enfants de 2 à 8 ans qui apprennent l’alphabet arabe. Six niveaux aux couleurs des livres de la collection J’apprends l’arabe ; le niveau 1 propose l’alphabet illustré, le traçage des lettres au doigt et un jeu de lettres. Interface en français et en anglais.">
+<meta name="claude:search" content="Jeu éducatif gratuit pour enfants de 2 à 8 ans qui apprennent l’alphabet arabe. Six niveaux jouables (lettres, mots, puis phrases et dialogues pour les niveaux 5 et 6) aux couleurs des livres de la collection J’apprends l’arabe ; les niveaux 1 et 2 proposent l’alphabet illustré, le traçage des lettres au doigt, des leçons lettre par lettre (formes, syllabes, mots) et un jeu de lettres. Jeu de calcul inclus. Interface en français et en anglais.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Cairo:wght@600;800&display=swap">
 <style>
 :root{--bg:#f3f8ff;--card:#fff;--ink:#27304a;--mut:#667089;--line:#dfe6f3;--c:#2f9e4f;
@@ -73,6 +73,63 @@ h1{font-size:2rem;line-height:1.1;margin:6px 0 2px;font-weight:800}
 .end h2{font-size:1.8rem;margin:4px 0}
 @media (min-width:560px){.grid{grid-template-columns:repeat(7,1fr)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.forms div{background:var(--card);border:3px solid var(--lc);border-radius:16px;text-align:center;color:var(--lc)}
+.forms .ar{display:block;font-size:3rem;font-weight:800;line-height:1.5}
+.forms small,.syl small{display:block;direction:ltr;color:var(--mut);font-size:.8rem;line-height:1.2}
+.card{background:var(--card);border:4px solid var(--lc);border-radius:22px;padding:12px 14px;margin-bottom:12px;text-align:center}
+.card b{display:block;text-align:left;color:var(--mut);margin-bottom:6px}
+.card .em{font-size:3.6rem;line-height:1.1}.card .w{font-size:2.2rem;font-weight:800;line-height:1.4}.card .t{color:var(--mut)}
+.card .say{margin-top:6px;padding:4px 16px;border-radius:99px;background:var(--lc);color:#fff;font-weight:700}
+.syl{display:flex;gap:10px;justify-content:center;direction:rtl}
+.syl button,.circ button{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:2px 14px}
+.syl .ar{font-size:3rem;font-weight:800;line-height:1.5;color:var(--lc)}
+.circ{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
+.circ button{font-size:2.4rem;font-weight:800;line-height:1.5;padding:2px 0}
+.circ .ok,.card .opts .ok{background:#2f9e4f;border-color:#2f9e4f;color:#fff}
+.circ .no,.card .opts .no{background:#e5484d;border-color:#e5484d;color:#fff}
+.bl{color:var(--mut)}
+.lsn{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-weight:700}
+.lsn b{color:var(--c)}
+.wg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wg button{background:var(--card);border:3px solid var(--lc);border-radius:18px;padding:8px 4px;text-align:center}
+.wg .em{display:block;font-size:2.4rem;line-height:1.1}
+.wg .w{display:block;font-size:1.9rem;font-weight:800;line-height:1.5;color:var(--lc)}
+.wg small,.wg .t{display:block;color:var(--mut)}
+.opts.sm button{font-size:2rem;line-height:1.7}
+.ph .opts.sm{grid-template-columns:1fr}.ph .opts.sm button{font-size:1.5rem;line-height:1.8;padding:6px 10px}.ph .wg{grid-template-columns:1fr}.ph .wg .w{font-size:1.6rem;line-height:1.7}.ph .q .w{font-size:1.4rem}
+
+body{background:radial-gradient(circle at 8% 0%,rgba(139,79,194,.16),transparent 38%),radial-gradient(circle at 95% 8%,rgba(242,140,30,.18),transparent 36%),radial-gradient(circle at 50% 100%,rgba(47,158,79,.14),transparent 40%),var(--bg);background-attachment:fixed}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:22px 14px 18px;margin:4px 0 14px;color:#fff;background:linear-gradient(135deg,#2f9e4f,#2f7fd8 55%,#8b4fc2);box-shadow:0 8px 0 rgba(0,0,0,.14),0 18px 30px rgba(47,127,216,.25)}
+.hero:before,.hero:after{content:"ا ب ت ث ج";position:absolute;font-family:Cairo,serif;font-weight:800;font-size:3.4rem;letter-spacing:.4em;opacity:.12;white-space:nowrap;direction:rtl;pointer-events:none}
+.hero:before{top:-14px;right:-30px;transform:rotate(-8deg)}.hero:after{content:"م ن ه و ي";bottom:-18px;left:-30px;transform:rotate(-8deg)}
+.hero .ar{color:#fff;position:relative;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.hero h1,.hero p{position:relative;color:#fff}.hero p{opacity:.95}
+.note{display:flex;gap:10px;align-items:center;border:0;border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--line);border-left:8px solid #f28c1e;font-size:.92rem}
+.note span{font-size:1.8rem}
+.levels{gap:14px}
+.lv{display:flex;flex-direction:column;align-items:center;overflow:hidden;border-radius:26px;padding:34px 10px 14px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));box-shadow:0 7px 0 rgba(0,0,0,.22),0 12px 20px rgba(0,0,0,.12);text-shadow:0 2px 0 rgba(0,0,0,.18)}
+.lv:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;bottom:-50px;background:rgba(255,255,255,.16)}
+.lv:active:not(:disabled){box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.lv em{font-style:normal;position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1.6rem;text-shadow:none}
+.lv span{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+.lv strong{font-size:1.08rem;margin:2px 0 6px}
+.lv small{background:rgba(0,0,0,.2);border-radius:99px;padding:1px 12px;font-weight:700}
+.tabs{flex-wrap:wrap}.tabs button{flex:1 1 auto;padding:8px 12px;box-shadow:0 3px 0 var(--line)}
+.tabs button.on{box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.back,.lang{box-shadow:0 3px 0 var(--line)}
+main>h1,#app>h1{color:var(--c)}
+.det.l1{grid-template-columns:auto 1fr;padding:14px 16px;box-shadow:0 5px 0 var(--lc)}
+.det.l1 .big{font-size:7.5rem;min-width:110px}
+.det.l1 .em{font-size:6.8rem;line-height:1.05;text-align:center;filter:drop-shadow(0 5px 6px rgba(0,0,0,.18))}
+.det.l1 .w{font-size:2.2rem}
+.q .em{font-size:6rem}
+.opts small{display:block;font-size:.9rem;line-height:1;font-weight:700;opacity:.7;padding-bottom:6px}
+.opts .ar small{font-family:"Baloo 2",sans-serif}
+.aq{display:block;margin:8px auto 0;padding:4px 18px;border-radius:99px;background:var(--c);color:#fff;font-size:1.4rem;font-weight:700;line-height:1.7;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.cnt{font-size:2.8rem;line-height:1.3;word-break:break-word;min-height:3.6rem}
+.mq{font-size:3.4rem;font-weight:800;line-height:1.3;color:var(--c)}
+@media (max-width:380px){.det.l1 .em{font-size:5rem}.det.l1 .big{font-size:6rem;min-width:88px}}
 </style>
 </head>
 <body>
@@ -80,26 +137,140 @@ h1{font-size:2rem;line-height:1.1;margin:6px 0 2px;font-weight:800}
 <script>
 var L=[["ا","Alif","🐰","أَرْنَب","lapin","rabbit"],["ب","Bā’","🦆","بَطَّة","canard","duck"],["ت","Tā’","🍎","تُفَّاحَة","pomme","apple"],["ث","Thā’","🦊","ثَعْلَب","renard","fox"],["ج","Jīm","🐫","جَمَل","chameau","camel"],["ح","Ḥā’","🐴","حِصَان","cheval","horse"],["خ","Khā’","🐑","خَرُوف","mouton","sheep"],["د","Dāl","🐻","دُبّ","ours","bear"],["ذ","Dhāl","🌽","ذُرَة","maïs","corn"],["ر","Rā’","🪶","رِيشَة","plume","feather"],["ز","Zāy","🦒","زَرَافَة","girafe","giraffe"],["س","Sīn","🐟","سَمَكَة","poisson","fish"],["ش","Shīn","🌳","شَجَرَة","arbre","tree"],["ص","Ṣād","🚀","صَارُوخ","fusée","rocket"],["ض","Ḍād","🐸","ضِفْدَع","grenouille","frog"],["ط","Ṭā’","✈️","طَائِرَة","avion","airplane"],["ظ","Ẓā’","✉️","ظَرْف","enveloppe","envelope"],["ع","ʿAyn","👁️","عَيْن","œil","eye"],["غ","Ghayn","☁️","غَيْمَة","nuage","cloud"],["ف","Fā’","🐘","فِيل","éléphant","elephant"],["ق","Qāf","🐒","قِرْد","singe","monkey"],["ك","Kāf","🐶","كَلْب","chien","dog"],["ل","Lām","🍋","لَيْمُونَة","citron","lemon"],["م","Mīm","🍌","مَوْزَة","banane","banana"],["ن","Nūn","🐯","نَمِر","tigre","tiger"],["ه","Hā’","📞","هَاتِف","téléphone","phone"],["و","Wāw","🌹","وَرْدَة","rose","rose"],["ي","Yā’","✋","يَد","main","hand"]];
 var COL=["#2f9e4f","#2f7fd8","#f28c1e","#8b4fc2","#e0457b","#14a3a0"],AGE=["2–3","3–4","4–5","5–6","6–7","7–8"],LC=["#8b4fc2","#16a34a","#ea8a0c","#0d9488"];
-var S={fr:{sub:"Ton cadeau pour apprendre l’arabe en jouant",note:"Chers parents : choisissez le niveau du livre de votre enfant. Aucun compte, aucune publicité.",lvl:"Niveau",yrs:"ans",soon:"Bientôt",home:"Accueil",a:"Alphabet",t:"Tracer",g:"Jeu",tap:"Touche une lettre pour l’entendre",say:"🔊 Écouter",tr:"Trace la lettre avec ton doigt",clr:"Effacer",nx:"Lettre suivante",pv:"Lettre précédente",q:"Par quelle lettre commence ce mot ?",sc:"Score",bravo:"Bravo !",again:"Rejouer",of:"sur"},
-en:{sub:"Your gift to learn Arabic while playing",note:"Dear parents: pick your child’s book level. No account, no ads.",lvl:"Level",yrs:"years",soon:"Soon",home:"Home",a:"Alphabet",t:"Trace",g:"Game",tap:"Tap a letter to hear it",say:"🔊 Listen",tr:"Trace the letter with your finger",clr:"Clear",nx:"Next letter",pv:"Previous letter",q:"Which letter does this word start with?",sc:"Score",bravo:"Well done!",again:"Play again",of:"out of"}};
+var TH={fr:["Alphabet","Leçons","Lecture","Les mots","Les phrases","Dialogues"],en:["Alphabet","Lessons","Reading","Words","Sentences","Dialogues"]},IC=["🐰","✏️","📖","🏠","💬","🗣️"];
+var S={fr:{m:"Calcul",mc:"Combien y en a-t-il ?",mq:"Quel est le résultat ?",ma:"Quel nombre vient juste après ?",mv:"Quel nombre vient juste avant ?",mb:"Quel est le plus grand nombre ?",ms:"Quel nombre manque ?",mo:"Combien y en a-t-il en tout ?",md:"Quel est le double de ce nombre ?",mh:"Quelle est la moitié de ce nombre ?",sub:"Ton cadeau pour apprendre l’arabe en jouant",note:"Chers parents : choisissez le niveau du livre de votre enfant. Aucun compte, aucune publicité.",lvl:"Niveau",yrs:"ans",soon:"Bientôt",home:"Accueil",a:"Alphabet",t:"Tracer",g:"Jeu",tap:"Touche une lettre pour l’entendre",say:"🔊 Écouter",tr:"Trace la lettre avec ton doigt",clr:"Effacer",nx:"Lettre suivante",pv:"Lettre précédente",q:"Par quelle lettre commence ce mot ?",sc:"Score",bravo:"Bravo !",again:"Rejouer",of:"sur",lessons:"Leçons",pickl:"Choisis une leçon",q2:"Quel est ce mot en arabe ?",q3:"Quelle est cette phrase en arabe ?",pick:"Choisis une lettre : une leçon par lettre",so:"Observe",st:"Trace",sp:"Entraîne-toi",sr:"Lis",f0:"Isolée",f1:"Initiale",f2:"Médiane",f3:"Finale",nj:"Cette lettre ne se lie pas à la lettre suivante.",e1:"Lis chaque syllabe",e2:"Trouve la lettre (3 fois)",e3:"Quelle est la lettre manquante au début du mot ?"},
+en:{m:"Maths",mc:"How many are there?",mq:"What is the answer?",ma:"Which number comes right after?",mv:"Which number comes right before?",mb:"Which number is bigger?",ms:"Which number is missing?",mo:"How many are there in total?",md:"What is double this number?",mh:"What is half of this number?",sub:"Your gift to learn Arabic while playing",note:"Dear parents: pick your child’s book level. No account, no ads.",lvl:"Level",yrs:"years",soon:"Soon",home:"Home",a:"Alphabet",t:"Trace",g:"Game",tap:"Tap a letter to hear it",say:"🔊 Listen",tr:"Trace the letter with your finger",clr:"Clear",nx:"Next letter",pv:"Previous letter",q:"Which letter does this word start with?",sc:"Score",bravo:"Well done!",again:"Play again",of:"out of",lessons:"Lessons",pickl:"Pick a lesson",q2:"Which Arabic word is this?",q3:"Which Arabic sentence is this?",pick:"Pick a letter: one lesson per letter",so:"Look",st:"Trace",sp:"Practice",sr:"Read",f0:"Isolated",f1:"Initial",f2:"Medial",f3:"Final",nj:"This letter does not join the next one.",e1:"Read each syllable",e2:"Find the letter (3 times)",e3:"Which letter is missing at the start of the word?"}};
 var lang=/^fr/i.test(navigator.language||"")?"fr":"en",view="home",tab="a",sel=0,tsel=0,Q=null,app=document.getElementById("app");
 function t(k){return S[lang][k]}
+var WL={3:[
+["Le « a » long : Alif","The long “a”: Alif",["جَار|djâr|un voisin|a neighbour|🏘️","نَار|nâr|le feu|fire|🔥","دَار|dâr|une maison|a house|🏠","بَاب|bâb|une porte|a door|🚪"]],
+["Le « ou » long : Waw","The long “oo”: Waw",["صُورَة|soûra|une image|a picture|🖼️","فُول|foûl|des fèves|broad beans|🫘","كُوب|koûb|un verre|a glass|🥛","نُور|noûr|la lumière|light|💡"]],
+["Le « i » long : Ya","The long “ee”: Ya",["لِيمُون|lîmoûn|un citron|a lemon|🍋","تِين|tîn|une figue|a fig|","دِيك|dîk|un coq|a rooster|🐓","فِيل|fîl|un éléphant|an elephant|🐘"]],
+["Court ou long ?","Short or long?",["سَاعَة|sâ'a|une montre|a watch|⌚","كِتَاب|kitâb|un livre|a book|📖","جَمَال|djamâl|la beauté|beauty|✨","جَمَل|djamal|un chameau|a camel|🐫"]],
+["Le soukoun","The sukoon",["شَمْس|chams|le soleil|the sun|☀️","بَحْر|bahr|la mer|the sea|🌊","قَلْب|qalb|un cœur|a heart|❤️","كَلْب|kalb|un chien|a dog|🐶"]],
+["Le soukoun dans le mot","The sukoon inside a word",["مَلْعَب|mal'ab|une cour|a playground|🏟️","مَطْبَخ|matbakh|une cuisine|a kitchen|🍳","مَكْتَب|maktab|un bureau|an office|🖥️","مَدْرَسَة|madrasa|une école|a school|🏫"]],
+["Les sons « aw » et « ay »","The sounds “aw” and “ay”",["عَيْن|'ayn|un œil|an eye|👁️","لَيْل|layl|la nuit|night|🌙","يَوْم|yawm|un jour|a day|📅","بَيْت|bayt|une maison|a house|🏠"]],
+["La chadda","The shadda",["دُبّ|dobb|un ours|a bear|🐻","جَدَّة|djadda|une grand-mère|a grandmother|👵","قِطَّة|qitta|une chatte|a cat|🐱","كُرَّة|kourra|un ballon|a ball|⚽"]],
+["La chadda avec les voyelles","The shadda with vowels",["سَيَّارَة|sayyâra|une voiture|a car|🚗","مُعَلِّم|mou'allim|un professeur|a teacher|👨‍🏫","سِنّ|sinn|une dent|a tooth|🦷","عَمّ|'amm|un oncle|an uncle|👨"]],
+["Le tanwin « an »","Tanwin “an”",["أَهْلًا|ahlan|bienvenue|welcome|👋","مَرْحَبًا|marhaban|bonjour|hello|🙋","عَفْوًا|'afwan|de rien|you’re welcome|🤝","شُكْرًا|choukran|merci|thank you|🙏"]],
+["Le tanwin « oun » et « in »","Tanwin “un” and “in”",["وَلَدٌ|waladoun|un garçon|a boy|👦","بَابٌ|bâboun|une porte|a door|🚪","قَلَمٌ|qalamoun|un stylo|a pen|✏️","كِتَابٌ|kitâboun|un livre|a book|📖"]],
+["Le ta marbuta","Ta marbuta",["وَرْدَة|warda|une rose|a rose|🌹","شَجَرَة|chadjara|un arbre|a tree|🌳","سَيَّارَة|sayyâra|une voiture|a car|🚗","مَدْرَسَة|madrasa|une école|a school|🏫"]],
+["La hamza","The hamza",["مَاء|mâ'|de l’eau|water|💧","رَأْس|ra's|une tête|a head|🙂","إِبْرَة|ibra|une aiguille|a needle|🪡","أَب|ab|un père|a father|👨"]],
+["Lire les mots longs","Reading long words",["مِسْطَرَة|mistara|une règle|a ruler|📏","حَدِيقَة|hadîqa|un jardin|a garden|🌷","حَاسُوب|hâsoûb|un ordinateur|a computer|💻","بُرْتُقَال|bourtouqâl|une orange|an orange|🍊"]]],
+4:[
+["Les mots polis","Polite words",["مَرْحَبًا|marhaban|bonjour|hello|🙋","أَهْلًا|ahlan|bienvenue|welcome|👋","شُكْرًا|choukran|merci|thank you|🙏","عَفْوًا|'afwan|de rien|you’re welcome|🤝","نَعَمْ|na'am|oui|yes|✅","لَا|lâ|non|no|❌","صَبَاحًا|sabâhan|le matin|the morning|🌅","مَسَاءً|masâ'an|le soir|the evening|🌆"]],
+["La famille","The family",["أَب|ab|un père|a father|👨","أُمّ|oumm|une mère|a mother|👩","أَخ|akh|un frère|a brother|👦","أُخْت|oukht|une sœur|a sister|👧","جَدّ|djadd|un grand-père|a grandfather|👴","جَدَّة|djadda|une grand-mère|a grandmother|👵","اِبْن|ibn|un fils|a son|🧒","بِنْت|bint|une fille|a daughter|👧"]],
+["La maison","The house",["بَيْت|bayt|une maison|a house|🏠","بَاب|bâb|une porte|a door|🚪","نَافِذَة|nâfidha|une fenêtre|a window|🪟","غُرْفَة|ghourfa|une chambre|a room|🛏️","مَطْبَخ|matbakh|une cuisine|a kitchen|🍳","سَرِير|sarîr|un lit|a bed|🛌","كُرْسِيّ|koursiyy|une chaise|a chair|🪑","طَاوِلَة|tâwila|une table|a table|🍽️"]],
+["Le corps","The body",["رَأْس|ra's|une tête|a head|🙂","عَيْن|'ayn|un œil|an eye|👁️","أُذُن|oudhoun|une oreille|an ear|👂","أَنْف|anf|un nez|a nose|👃","فَم|fam|une bouche|a mouth|👄","يَد|yad|une main|a hand|✋","رِجْل|rijl|un pied|a foot|🦶","سِنّ|sinn|une dent|a tooth|🦷"]],
+["La nourriture","Food",["خُبْز|khoubz|du pain|bread|🍞","مَاء|mâ'|de l’eau|water|💧","حَلِيب|halîb|du lait|milk|🥛","جُبْن|joubn|du fromage|cheese|🧀","بَيْضَة|bayda|un œuf|an egg|🥚","تُفَّاحَة|touffâha|une pomme|an apple|🍎","مَوْزَة|mawza|une banane|a banana|🍌","لَحْم|lahm|de la viande|meat|🥩"]],
+["Les animaux","Animals",["قِطَّة|qitta|une chatte|a cat|🐱","كَلْب|kalb|un chien|a dog|🐶","حِصَان|hisân|un cheval|a horse|🐴","بَقَرَة|baqara|une vache|a cow|🐄","أَسَد|asad|un lion|a lion|🦁","أَرْنَب|arnab|un lapin|a rabbit|🐰","سَمَكَة|samaka|un poisson|a fish|🐟","عُصْفُور|'oussfoûr|un oiseau|a bird|🐦"]],
+["Les couleurs","Colours",["أَحْمَر|ahmar|rouge|red|🔴","أَزْرَق|azraq|bleu|blue|🔵","أَخْضَر|akhdar|vert|green|🟢","أَصْفَر|asfar|jaune|yellow|🟡","أَبْيَض|abyad|blanc|white|⚪","أَسْوَد|aswad|noir|black|⚫","بُرْتُقَالِيّ|bourtouqâliyy|orange|orange|🟠","وَرْدِيّ|wardiyy|rose|pink|🌸"]],
+["Les nombres de 1 à 10","Numbers 1 to 10",["وَاحِد|wâhid|un|one|1️⃣","اِثْنَان|ithnân|deux|two|2️⃣","ثَلَاثَة|thalâtha|trois|three|3️⃣","أَرْبَعَة|arba'a|quatre|four|4️⃣","خَمْسَة|khamsa|cinq|five|5️⃣","سِتَّة|sitta|six|six|6️⃣","سَبْعَة|sab'a|sept|seven|7️⃣","ثَمَانِيَة|thamâniya|huit|eight|8️⃣","تِسْعَة|tis'a|neuf|nine|9️⃣","عَشَرَة|'achara|dix|ten|🔟"]],
+["Les vêtements","Clothes",["قَمِيص|qamîs|une chemise|a shirt|👕","بَنْطَلُون|bantaloûn|un pantalon|trousers|👖","فُسْتَان|fostân|une robe|a dress|👗","مِعْطَف|mi'taf|un manteau|a coat|🧥","حِذَاء|hidhâ'|une chaussure|a shoe|👟","جَوْرَب|djawrab|une chaussette|a sock|🧦","قُبَّعَة|qoubba'a|un chapeau|a hat|👒","حَقِيبَة|haqîba|un sac|a bag|🎒"]],
+["L’école","School",["كِتَاب|kitâb|un livre|a book|📖","كُرَّاسَة|kourrâsa|un cahier|a notebook|📓","قَلَم|qalam|un stylo|a pen|🖊️","مِسْطَرَة|mistara|une règle|a ruler|📏","سَبُّورَة|sabboûra|un tableau|a board|🧑‍🏫","مِمْحَاة|mimhâh|une gomme|an eraser|🧽","مُعَلِّم|mou'allim|un maître|a teacher|👨‍🏫","تِلْمِيذ|tilmîdh|un élève|a pupil|🧑‍🎓"]],
+["La nature","Nature",["شَمْس|shams|le soleil|the sun|☀️","قَمَر|qamar|la lune|the moon|🌙","نَجْمَة|najma|une étoile|a star|⭐","سَمَاء|samâ'|le ciel|the sky|☁️","بَحْر|bahr|la mer|the sea|🌊","شَجَرَة|shadjara|un arbre|a tree|🌳","زَهْرَة|zahra|une fleur|a flower|🌸","جَبَل|djabal|une montagne|a mountain|⛰️"]],
+["La ville et les transports","The city and transport",["سَيَّارَة|sayyâra|une voiture|a car|🚗","حَافِلَة|hâfila|un bus|a bus|🚌","قِطَار|qitâr|un train|a train|🚆","طَائِرَة|tâ'ira|un avion|a plane|✈️","دَرَّاجَة|darrâdja|un vélo|a bicycle|🚲","شَارِع|shâri'|une rue|a street|🛣️","سُوق|soûq|un marché|a market|🛒","مَسْجِد|masdjid|une mosquée|a mosque|🕌"]],
+["Les actions de la journée","Daily actions",["آكُل|âkoul|je mange|I eat|🍽️","أَشْرَب|ashrab|je bois|I drink|🥤","أَلْعَب|al'ab|je joue|I play|🧸","أَكْتُب|aktoub|j’écris|I write|✍️","أَقْرَأ|aqra'|je lis|I read|📖","أَنَام|anâm|je dors|I sleep|😴","أَذْهَب|adhhab|je vais|I go|🚶","أَرْسُم|arsoum|je dessine|I draw|🎨"]]]};
+WL[5]=[
+["Je me présente","I introduce myself",["أَنَا وَلَد.|ana walad|Je suis un garçon.||👦","أَنَا بِنْت.|ana bint|Je suis une fille.||👧","اِسْمِي أَحْمَد.|ismî Ahmad|Je m’appelle Ahmed.||🙋","عُمْرِي سِتّ سَنَوَات.|‘oumrî sitt sanawât|J’ai six ans.||6️⃣"]],
+["Ma famille","My family",["هَذَا أَبِي.|hâdhâ abî|Voici mon père.||👨","هَذِهِ أُمِّي.|hâdhihi oummî|Voici ma mère.||👩","هَذَا أَخِي.|hâdhâ akhî|Voici mon frère.||👦","هَذِهِ جَدَّتِي.|hâdhihi djaddatî|Voici ma grand-mère.||👵"]],
+["Il et elle","He and she",["هُوَ مُعَلِّم.|houwa mou‘allim|Il est maître.||👨‍🏫","هِيَ مُعَلِّمَة.|hiya mou‘allima|Elle est maîtresse.||👩‍🏫","هُوَ طَبِيب.|houwa tabîb|Il est médecin.||👨‍⚕️","هِيَ صَغِيرَة.|hiya saghîra|Elle est petite.||🧒"]],
+["Les adjectifs","Adjectives",["الْبَيْت كَبِير.|al-bayt kabîr|La maison est grande.||🏠","الْكِتَاب صَغِير.|al-kitâb saghîr|Le livre est petit.||📖","الْبَحْر أَزْرَق.|al-bahr azraq|La mer est bleue.||🌊","الْخُبْز سَاخِن.|al-khoubz sâkhin|Le pain est chaud.||🍞"]],
+["J’ai…","I have…",["عِنْدِي كِتَاب.|‘indî kitâb|J’ai un livre.||📖","عِنْدِي قِطَّة.|‘indî qitta|J’ai une chatte.||🐱","عِنْدِي كَلْب.|‘indî kalb|J’ai un chien.||🐶","عِنْدِي دَرَّاجَة.|‘indî darrâdja|J’ai un vélo.||🚲"]],
+["J’aime…","I like…",["أُحِبّ أُمِّي.|ouhibb oummî|J’aime ma mère.||❤️","أُحِبّ الْمَدْرَسَة.|ouhibb al-madrasa|J’aime l’école.||🏫","أُحِبّ التُّفَّاحَة.|ouhibb at-touffâha|J’aime la pomme.||🍎","أُحِبّ الْعَرَبِيَّة.|ouhibb al-‘arabiyya|J’aime l’arabe.||🌙"]],
+["Tu es…","You are…",["أَنْتَ وَلَد.|anta walad|Tu es un garçon.||👦","أَنْتِ بِنْت.|anti bint|Tu es une fille.||👧","أَنْتَ سَعِيد.|anta sa‘îd|Tu es content.||😊","مَا اسْمُكَ؟|mâ ismouka|Comment t’appelles-tu ? (garçon)||❓"]],
+["Où est… ?","Where is… ?",["أَيْنَ الْكِتَاب؟|ayna al-kitâb|Où est le livre ?||📖","الْكِتَاب عَلَى الطَّاوِلَة.|al-kitâb ‘alâ at-tâwila|Le livre est sur la table.||🍽️","أُمِّي فِي الْمَطْبَخ.|oummî fî al-matbakh|Ma mère est dans la cuisine.||🍳","أَنَا فِي الْمَدْرَسَة.|ana fî al-madrasa|Je suis à l’école.||🏫"]],
+["Ce que je fais","What I do",["أَنَا أَكْتُب.|ana aktoub|J’écris.||✍️","أَنَا أَقْرَأ.|ana aqra’|Je lis.||📖","أَنَا أَشْرَب الْمَاء.|ana ashrab al-mâ’|Je bois de l’eau.||💧","أَنَا أَنَام.|ana anâm|Je dors.||😴"]],
+["Il fait, elle fait","He does, she does",["هُوَ يَكْتُب.|houwa yaktoub|Il écrit.||✍️","هِيَ تَقْرَأ.|hiya taqra’|Elle lit.||📖","هُوَ يَلْعَب.|houwa yal‘ab|Il joue.||⚽","هِيَ تَأْكُل.|hiya ta’koul|Elle mange.||🍽️"]],
+["Questions et réponses","Questions and answers",["هَلْ أَنْتَ تِلْمِيذ؟|hal anta tilmîdh|Es-tu un élève ?||🧑‍🎓","نَعَم، أَنَا تِلْمِيذ.|na‘am, ana tilmîdh|Oui, je suis un élève.||✅","هَلْ هَذِهِ قِطَّة؟|hal hâdhihi qitta|Est-ce une chatte ?||🐱","لَا، هَذِهِ أَرْنَب.|lâ, hâdhihi arnab|Non, c’est un lapin.||🐰"]],
+["Les formules du quotidien","Everyday phrases",["صَبَاحُ الْخَيْر.|sabâhou al-khayr|Bonjour (le matin).||🌅","مَسَاءُ الْخَيْر.|masâ’ou al-khayr|Bonsoir.||🌆","السَّلَامُ عَلَيْكُمْ.|as-salâmou ‘alaykoum|Que la paix soit sur vous.||🤝","مَعَ السَّلَامَة.|ma‘a as-salâma|Au revoir.||👋"]]];
+WL[6]=[
+["Je me présente en détail","I introduce myself",["اِسْمِي سَارَة وَأَنَا بِنْت.|ismî Sâra wa-ana bint|Je m’appelle Sara et je suis une fille.||👧","عُمْرِي ثَمَانِي سَنَوَات.|‘oumrî thamânî sanawât|J’ai huit ans.||8️⃣","أَنَا مِنْ بَلَد جَمِيل.|ana min balad djamîl|Je viens d’un beau pays.||🌍","أَتَكَلَّم الْعَرَبِيَّة وَالْفَرَنْسِيَّة.|atakallam al-‘arabiyya wa-l-faransiyya|Je parle arabe et français.||🗣️"]],
+["Ma famille et ma maison","My family and my house",["أَعِيش مَعَ أَبِي وَأُمِّي.|a‘îch ma‘a abî wa-oummî|Je vis avec mon père et ma mère.||👨‍👩‍👧","أَخِي الْكَبِير اِسْمُهُ يُوسُف.|akhî al-kabîr ismouhou Yoûsouf|Mon grand frère s’appelle Youssef.||👦","بَيْتُنَا كَبِير وَجَمِيل.|baytounâ kabîr wa-djamîl|Notre maison est grande et belle.||🏠","نَأْكُل مَعًا فِي الْمَطْبَخ.|na’koul ma‘an fî al-matbakh|Nous mangeons ensemble dans la cuisine.||🍽️"]],
+["Il, elle, ils, elles, nous","He, she, they, we",["الْبَنَات فِي الْحَدِيقَة.|al-banât fî al-hadîqa|Les filles sont dans le jardin.||🌷","هُمْ سُعَدَاء.|houm sou‘adâ’|Ils sont heureux.||😄","هُنَّ فِي الْبَيْت.|hounna fî al-bayt|Elles sont à la maison.||🏠","نَحْنُ أَصْدِقَاء.|nahnou asdiqâ’|Nous sommes amis.||🤝"]],
+["Les couleurs et les qualités","Colours and qualities",["السَّمَاء زَرْقَاء وَالشَّمْس صَفْرَاء.|as-samâ’ zarqâ’ wa-ash-shams safrâ’|Le ciel est bleu et le soleil est jaune.||☀️","التُّفَّاحَة حَمْرَاء وَاللَّيْمُونَة صَفْرَاء.|at-touffâha hamrâ’ wa-l-laymouna safrâ’|La pomme est rouge et le citron est jaune.||🍎","هَذِهِ الْحَقِيبَة جَدِيدَة.|hâdhihi al-haqîba djadîda|Ce cartable est neuf.||🎒","الشَّاي سَاخِن وَالْعَصِير بَارِد.|ash-shây sâkhin wa-l-‘asîr bârid|Le thé est chaud et le jus est froid.||🍵"]],
+["Où est… ? Les lieux","Where is… ? Places",["أَيْنَ أَبِي؟ هُوَ فِي الْعَمَل.|ayna abî ? houwa fî al-‘amal|Où est mon père ? Il est au travail.||🏢","الْقَلَم فَوْقَ الْكِتَاب.|al-qalam fawqa al-kitâb|Le stylo est sur le livre.||✏️","الْقِطَّة أَمَامَ الْبَاب.|al-qitta amâma al-bâb|Le chat est devant la porte.||🐱","أَيْنَ تَسْكُن؟ أَسْكُن هُنَا.|ayna taskoun ? askoun hounâ|Où habites-tu ? J’habite ici.||📍"]],
+["Ma journée","My day",["أَسْتَيْقِظ فِي السَّاعَة السَّابِعَة.|astayqizh fî as-sâ‘a as-sâbi‘a|Je me réveille à sept heures.||⏰","آكُل الْفُطُور مَعَ عَائِلَتِي.|âkoul al-foutour ma‘a ‘â’ilatî|Je prends le petit-déjeuner avec ma famille.||🥐","أَذْهَب إِلَى الْمَدْرَسَة صَبَاحًا.|adhhab ilâ al-madrasa sabâhan|Je vais à l’école le matin.||🏫","أَنَام فِي السَّاعَة التَّاسِعَة.|anâm fî as-sâ‘a at-tâsi‘a|Je dors à neuf heures.||😴"]],
+["Ce que font les autres","What others do",["هُوَ يَذْهَب إِلَى الْعَمَل.|houwa yadhhab ilâ al-‘amal|Il va au travail.||🚶","هِيَ تَطْبُخ الْغَدَاء.|hiya tatboukh al-ghadâ’|Elle prépare le déjeuner.||🍲","الْأَوْلَاد يَلْعَبُون فِي الْحَدِيقَة.|al-awlâd yal‘aboûn fî al-hadîqa|Les garçons jouent dans le jardin.||⚽","الْعُصْفُور يَطِير فِي السَّمَاء.|al-‘ousfoûr yatîr fî as-samâ’|L’oiseau vole dans le ciel.||🐦"]],
+["Manger et boire","Eating and drinking",["أُرِيد الْخُبْز وَالْحَلِيب.|ourîd al-khoubz wa-l-halîb|Je veux du pain et du lait.||🥛","هَلْ تُرِيد الْمَاء؟|hal tourîd al-mâ’ ?|Veux-tu de l’eau ?||💧","أَنَا جَائِع وَأَنْتَ عَطْشَان.|ana djâ’i‘ wa-anta ‘atshân|J’ai faim et toi tu as soif.||🍴","شُكْرًا، الطَّعَام لَذِيذ.|choukran, at-ta‘âm ladhîdh|Merci, la nourriture est délicieuse.||😋"]],
+["Poser des questions","Asking questions",["مَنْ هَذَا؟ هَذَا أَخِي.|man hâdhâ ? hâdhâ akhî|Qui est-ce ? C’est mon frère.||👦","مَا هَذَا؟ هَذَا كِتَاب.|mâ hâdhâ ? hâdhâ kitâb|Qu’est-ce que c’est ? C’est un livre.||📖","كَيْفَ حَالُك؟ أَنَا بِخَيْر.|kayfa hâlouk ? ana bi-khayr|Comment vas-tu ? Je vais bien.||🙂","كَمْ عُمْرُك؟ عُمْرِي تِسْع سَنَوَات.|kam ‘oumrouk ? ‘oumrî tis‘ sanawât|Quel âge as-tu ? J’ai neuf ans.||🎂"]],
+["Les jours et le temps","Days and weather",["الْيَوْم يَوْم الْجُمُعَة.|al-yawm yawm al-djoumou‘a|Aujourd’hui, c’est vendredi.||📅","غَدًا يَوْم السَّبْت.|ghadan yawm as-sabt|Demain, c’est samedi.||🗓️","فِي الصَّيْف الْجَوّ حَارّ.|fî as-sayf al-djaww hârr|En été, il fait chaud.||🌞","الْمَطَر يَنْزِل الْيَوْم.|al-matar yanzil al-yawm|Il pleut aujourd’hui.||🌧️"]],
+["En ville et au marché","In town and at the market",["نَذْهَب إِلَى السُّوق مَعَ أُمِّي.|nadhhab ilâ as-soûq ma‘a oummî|Nous allons au marché avec ma mère.||🛒","أَشْتَرِي الْخُضَار وَالْفَاكِهَة.|ashtarî al-khoudâr wa-l-fâkiha|J’achète des légumes et des fruits.||🥕","كَمْ ثَمَن هَذَا؟|kam thaman hâdhâ ?|Combien ça coûte ?||💰","الطَّبِيب فِي الْمُسْتَشْفَى.|at-tabîb fî al-moustashfâ|Le médecin est à l’hôpital.||🏥"]],
+["La politesse et les formules","Politeness",["الْحَمْدُ لِلَّه، أَنَا بِخَيْر.|al-hamdou li-llâh, ana bi-khayr|Dieu merci, je vais bien.||🤲","تَفَضَّل، اِجْلِس هُنَا.|tafaddal, idjlis hounâ|Je t’en prie, assieds-toi ici.||🪑","شُكْرًا جَزِيلًا يَا صَدِيقِي.|choukran djazîlan yâ sadîqî|Merci beaucoup, mon ami.||🙏","إِلَى اللِّقَاء، أَرَاكَ غَدًا.|ilâ al-liqâ’, arâka ghadan|À bientôt, je te vois demain.||👋"]],
+["Dialogue : je rencontre un ami","Dialogue: I meet a friend",["السَّلَامُ عَلَيْكُمْ!|as-salâmou ‘alaykoum|Sara : Que la paix soit sur vous !||👧","وَعَلَيْكُمُ السَّلَامُ!|wa ‘alaykoumou as-salâm|Ahmed : Et sur vous la paix !||👦","مَا اسْمُكَ؟|mâ ismouka|Sara : Comment t’appelles-tu ?||❓","اِسْمِي أَحْمَد. وَأَنْتِ؟|ismî Ahmad. wa-anti|Ahmed : Je m’appelle Ahmed. Et toi ?||🙋","اِسْمِي سَارَة. تَشَرَّفْنَا!|ismî Sâra. tasharrafnâ|Sara : Je m’appelle Sara. Enchantée !||🤝"]]];
+function pw(s){var a=s.split("|");return{a:a[0],t:a[1],f:a[2],e:a[3]||a[2],m:a[4]||"•"}}
+var GM=null;
+function lvw(){var D=WL[view],Z=+view-1,n=lang=="fr"?0:1;
+if(ls===null)return hdr(1)+'<h1>'+t("lvl")+' '+view+' · '+AGE[Z]+' '+t("yrs")+'</h1><p class="hint">'+t("pickl")+'</p>'+D.map(function(l,i){return '<button class="lsn" data-wl="'+i+'"><b>'+(i+1)+'</b> · '+l[n]+'</button>'}).join("");
+var l=D[ls],ws=l[2].map(pw),h=hdr(1).replace('data-a="home">← '+t("home"),'data-a="list">← '+t("lessons"))+'<h1>'+(ls+1)+' · '+l[n]+'</h1><div class="tabs">'+["r","g","c"].map(function(k){return '<button data-x="'+k+'" class="'+(st==k?"on":"")+'">'+t(k=="r"?"sr":k=="g"?"g":"m")+'</button>'}).join("")+'</div><div style="--lc:'+LC[ls%4]+'">';
+if(st=="r")return h+'<p class="hint">'+t("tap")+'</p><div class="wg">'+ws.map(function(w,i){return '<button data-q="'+i+'"><span class="em">'+w.m+'</span><span class="w ar">'+w.a+'</span><small>'+w.t+'</small><span class="t">'+w[lang=="fr"?"f":"e"]+'</span></button>'}).join("")+'</div></div>';
+if(st=="c")return h+mathg()+'</div>';
+if(!GM)GM={n:0,s:0,k:0,o:null,ord:sh(ws.map(function(x,i){return i}))};
+if(GM.n>=ws.length)return h+'<div class="end"><div class="em">'+(GM.s==ws.length?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+GM.s+' '+t("of")+' '+ws.length+'</p><button class="btn" id="again2">'+t("again")+'</button></div></div>';
+var w=ws[GM.ord[GM.n]];GM.c=w.a;
+if(!GM.o){var pool=[];for(var j=0;j<D.length;j++)D[j][2].forEach(function(s){var p=pw(s);if(p.a!=w.a&&pool.indexOf(p.a)<0)pool.push(p.a)});GM.o=sh([w.a].concat(sh(pool).slice(0,3)))}
+return h+'<div class="bar"><span>'+(GM.n+1)+' / '+ws.length+'</span><span>'+t("sc")+' : '+GM.s+'</span></div><div class="q"><div class="em">'+w.m+'</div><div class="w">'+w[lang=="fr"?"f":"e"]+'</div><p style="margin:0;font-weight:700">'+(view>4?t("q3"):t("q2"))+'</p></div><div class="opts sm">'+GM.o.map(function(y){return '<button class="ar" data-z="'+y+'">'+y+'</button>'}).join("")+'</div></div>'}
+
+var P=["","b","t","th","j","ḥ","kh","d","dh","r","z","s","ch","ṣ","ḍ","ṭ","ẓ","ʿ","gh","f","q","k","l","m","n","h","w","y"],G=["بتثني","جحخ","دذرزو","سشصض","طظكلا","عغفق","مهو"],HM=["\u064E","\u064F","\u0650"],X=null,ls=null,st="o";
+var W=[["أم","maman","mom","أسد","un lion","a lion"],["باب","une porte","a door","بيت","une maison","a house"],["تاج","une couronne","a crown","تمر","des dattes","dates"],["ثلج","la neige","snow","ثوب","une robe","a dress"],["جزر","des carottes","carrots","جبل","une montagne","a mountain"],["حوت","une baleine","a whale","حليب","du lait","milk"],["خيمة","une tente","a tent","خبز","du pain","bread"],["دار","un foyer","a home","دلو","un seau","a bucket"],["ذئب","un loup","a wolf","ذهب","l’or","gold"],["ربيع","le printemps","spring","رمل","le sable","sand"],["زيت","de l’huile","oil","زهرة","une fleur","a flower"],["سيّارة","une voiture","a car","سماء","le ciel","the sky"],["شاي","du thé","tea","شمس","le soleil","the sun"],["صورة","une image","a picture","صابون","du savon","soap"],["ضيف","un invité","a guest","ضوء","la lumière","light"],["طبيب","un médecin","a doctor","طفل","un enfant","a child"],["ظهر","le dos","the back","ظلّ","une ombre","a shadow"],["علم","un drapeau","a flag","عنب","du raisin","grapes"],["غداء","le déjeuner","lunch","غابة","une forêt","a forest"],["فم","une bouche","a mouth","فراشة","un papillon","a butterfly"],["قلم","un stylo","a pen","قمر","la lune","the moon"],["كرة","un ballon","a ball","كتاب","un livre","a book"],["لعبة","un jouet","a toy","ليل","la nuit","night"],["ماء","de l’eau","water","مدرسة","une école","a school"],["نهر","une rivière","a river","نجمة","une étoile","a star"],["هدية","un cadeau","a gift","هلال","un croissant","a crescent"],["ورقة","une feuille","a leaf","ولد","un garçon","a boy"],["ياسمين","du jasmin","jasmine","يوم","un jour","a day"]];
+function strip(w){return w.replace(/[\u064B-\u0650\u0652]/g,"")}
+function sh(a){return a.sort(function(){return Math.random()-.5})}
+function F(c,k){return k==0?c:k==1?c+"\u200D":k==2?"\u200D"+c+"\u200D":"\u200D"+c}
+function SY(){return ls==0?["أَ","أُ","إِ"]:HM.map(function(m){return L[ls][0]+m})}
+function setX(){var c=L[ls][0],g=(G.filter(function(s){return s.indexOf(c)>=0})[0]||"").replace(c,""),p=(g+sh("ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("")).join("")).split("").filter(function(x,i,a){return x!=c&&a.indexOf(x)==i});
+X={s:sh([c,c,c].concat(p.slice(0,5))),h:{},a:0,o:sh([c].concat(p.slice(0,3)))}}
+function lv2(){var d=L[ls===null?0:ls];
+if(ls===null)return hdr(1)+'<h1>'+t("lvl")+' 2 · '+AGE[1]+' '+t("yrs")+'</h1><p class="hint">'+t("pick")+'</p><div class="grid">'+L.map(function(x,i){return '<button data-ls="'+i+'" style="--lc:'+LC[i%4]+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'}).join("")+'</div>';
+var h=hdr(1).replace('data-a="home">← '+t("home"),'data-a="list">← '+t("lessons"))+'<h1>'+(ls+1)+' · '+d[1]+'</h1><div class="tabs">'+["o","t","p","r","c"].map(function(k){return '<button data-u="'+k+'" class="'+(st==k?"on":"")+'">'+t(k=="c"?"m":"s"+k)+'</button>'}).join("")+'</div><div style="--lc:'+LC[ls%4]+'">';
+if(st=="o")h+='<div class="det"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(ls)+'</div></div><button class="say" data-s="'+ls+'">'+t("say")+'</button></div><div class="forms">'+[0,1,2,3].map(function(k){return '<div><span class="ar">'+F(d[0],k)+'</span><small>'+t("f"+k)+'</small></div>'}).join("")+'</div>'+("ادذرزو".indexOf(d[0])>=0?'<p class="hint">'+t("nj")+'</p>':"");
+if(st=="t")h+='<p class="hint">'+t("tr")+'</p><div class="pad"><div class="g ar">'+d[0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn" id="clr">'+t("clr")+'</button></div>';
+if(st=="p"){var s=SY(),x=ls==26?["oua","ou","oui"]:[P[ls]+"a",P[ls]+"ou",P[ls]+"i"],f=0,w=strip(d[3]);for(var k in X.h)if(X.h[k]=="ok")f++;
+h+='<div class="card"><b>1 · '+t("e1")+'</b><div class="syl">'+s.map(function(y,k){return '<button data-y="'+k+'"><span class="ar">'+y+'</span><small>'+x[k]+'</small></button>'}).join("")+'</div></div><div class="card"><b>2 · '+t("e2")+' '+f+'/3</b><div class="circ">'+X.s.map(function(y,i){return '<button class="ar '+(X.h[i]||"")+'" data-c="'+i+'">'+y+'</button>'}).join("")+'</div></div><div class="card"><b>3 · '+t("e3")+'</b><div class="em">'+d[2]+'</div><div class="w ar">'+(X.a?'<span style="color:var(--lc)">'+w[0]+'</span>':'<span class="bl">؟</span>')+w.slice(1)+'</div><div class="opts">'+X.o.map(function(y){return '<button class="ar '+(X.a?(y==d[0]?"ok":y==X.p?"no":""):"")+'" data-w="'+y+'">'+y+'</button>'}).join("")+'</div></div>'}
+if(st=="r")h+=[0,1].map(function(k){return '<div class="card"><div class="w ar">'+W[ls][k*3]+'</div><div class="t">'+W[ls][k*3+(lang=="en"?2:1)]+'</div><button class="say" data-k="'+k+'">'+t("say")+'</button></div>'}).join("");
+if(st=="c")h+=mathg();
+return h+'</div>'}
+
 function say(x){try{var u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function tr(i){return L[i][lang=="fr"?4:5]}
 function hdr(back){return '<div class="top">'+(back?'<button class="back" data-a="home">← '+t("home")+'</button>':'<span></span>')+'<div class="lang"><button data-l="fr" class="'+(lang=="fr"?"on":"")+'">FR</button><button data-l="en" class="'+(lang=="en"?"on":"")+'">EN</button></div></div>'}
-function render(){document.documentElement.lang=lang;var c=view=="home"?COL[0]:COL[parseInt(view)-1];app.style.setProperty("--c",c);
-if(view=="home"){var h=hdr(0)+'<div class="hero"><div class="ar">أَتَعَلَّمُ العَرَبِيَّةَ</div><h1>'+(lang=="fr"?"J’apprends l’arabe":"I learn Arabic")+'</h1><p>'+t("sub")+'</p></div><div class="note">'+t("note")+'</div><div class="levels">';
-for(var i=0;i<6;i++){h+='<button class="lv" style="--c:'+COL[i]+'" '+(i?"disabled":'data-v="1"')+'>'+(i?"<i>🔒</i>":"")+'<span>'+t("lvl")+'</span><b>'+(i+1)+'</b><small>'+AGE[i]+' '+t("yrs")+'</small>'+(i?'<small>'+t("soon")+'</small>':"")+'</button>'}
+function render(){app.className=(view==5||view==6)?"ph":"";document.documentElement.lang=lang;var c=view=="home"?COL[0]:COL[parseInt(view)-1];app.style.setProperty("--c",c);
+if(view=="home"){var h=hdr(0)+'<div class="hero"><div class="ar">أَتَعَلَّمُ العَرَبِيَّةَ</div><h1>'+(lang=="fr"?"J’apprends l’arabe":"I learn Arabic")+'</h1><p>'+t("sub")+'</p></div><div class="note"><span>🛡️</span><div>'+t("note")+'</div></div><div class="levels">';
+for(var i=0;i<6;i++){h+='<button class="lv" style="--c:'+COL[i]+'" data-v="'+(i+1)+'"><em>'+IC[i]+'</em><span>'+t("lvl")+'</span><b>'+(i+1)+'</b><strong>'+TH[lang][i]+'</strong><small>'+AGE[i]+' '+t("yrs")+'</small></button>'}
 app.innerHTML=h+'</div>';return}
-var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
-if(tab=="a"){var d=L[sel],lc=LC[sel%4];h+='<div class="det" style="--lc:'+lc+'"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(sel)+'</div></div><button class="say" data-s="'+sel+'">'+t("say")+'</button></div><p class="hint">'+t("tap")+'</p><div class="grid">';
+if(view>2&&view<7){app.innerHTML=lvw();return}
+if(view=="2"){app.innerHTML=lv2();if(ls!==null&&st=="t")initCanvas();return}
+var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g","m"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
+if(tab=="a"){var d=L[sel],lc=LC[sel%4];h+='<div class="det l1" style="--lc:'+lc+'"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(sel)+'</div></div><button class="say" data-s="'+sel+'">'+t("say")+'</button></div><p class="hint">'+t("tap")+'</p><div class="grid">';
 L.forEach(function(x,i){h+='<button data-i="'+i+'" style="--lc:'+LC[i%4]+'" class="'+(i==sel?"on":"")+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'});h+='</div>'}
 if(tab=="t"){h+='<p class="hint">'+t("tr")+'</p><div class="pad" style="--lc:'+LC[tsel%4]+'"><div class="g ar">'+L[tsel][0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn o" data-n="-1">→</button><button class="btn" id="clr">'+t("clr")+'</button><button class="btn o" data-n="1">←</button></div>'}
 if(tab=="g"){h+=game()}
+if(tab=="m"){h+=mathg()}
 app.innerHTML=h;if(tab=="t")initCanvas()}
 function game(){if(!Q)Q={n:0,s:0,locked:0,cur:null};if(Q.n>=10){return '<div class="end"><div class="em">'+(Q.s>7?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+Q.s+' '+t("of")+' 10</p><button class="btn" id="again">'+t("again")+'</button></div>'}
 if(!Q.cur){var a=Math.floor(Math.random()*28),o=[a];while(o.length<4){var r=Math.floor(Math.random()*28);if(o.indexOf(r)<0)o.push(r)}o.sort(function(){return Math.random()-.5});Q.cur={a:a,o:o}}
 var a=Q.cur.a;return '<div class="bar"><span>'+(Q.n+1)+' / 10</span><span>'+t("sc")+' : '+Q.s+'</span></div><div class="q"><div class="em">'+L[a][2]+'</div><div class="w ar">'+L[a][3]+'</div><div class="hint">'+tr(a)+'</div><p style="margin:0;font-weight:700">'+t("q")+'</p></div><div class="opts">'+Q.cur.o.map(function(i){return '<button class="ar" data-o="'+i+'">'+L[i][0]+'</button>'}).join("")+'</div>'}
+
+var MG=null,AQ={mc:"كَمْ عَدَدُهَا؟",mq:"مَا النَّتِيجَةُ؟",ma:"مَا العَدَدُ الَّذِي يَأْتِي بَعْدَهُ؟",mv:"مَا العَدَدُ الَّذِي يَأْتِي قَبْلَهُ؟",mb:"أَيُّ عَدَدٍ هُوَ الأَكْبَرُ؟",ms:"مَا العَدَدُ النَّاقِصُ؟",mo:"كَمِ المَجْمُوعُ؟",md:"مَا ضِعْفُ هَذَا العَدَدِ؟",mh:"مَا نِصْفُ هَذَا العَدَدِ؟"};
+function rn(x,y){return x+Math.floor(Math.random()*(y-x+1))}
+function rep(n,e){return new Array(n+1).join(e+" ")}
+function mkq(){var v=+view||1,E=["🍎","🐟","⭐","🎈","🚗","🍌","🐥","🌸"],e=E[rn(0,7)],TY={1:"cavbs",2:"cavbso",3:"obpsx",4:"pxsdb",5:"pxtds",6:"pxtqd"}[v],k=TY.charAt(rn(0,TY.length-1)),mx={1:5,2:10,3:10,4:10,5:20,6:50}[v],r,tx="",em="",q="mq",o=null,a,b,c,x;
+if(k=="c"){r=rn(1,v==1?5:10);em=rep(r,e);q="mc"}
+else if(k=="a"){x=rn(1,mx-1);r=x+1;tx=""+x;q="ma"}
+else if(k=="v"){x=rn(2,mx);r=x-1;tx=""+x;q="mv"}
+else if(k=="b"){var lim=v==1?9:v==2?20:100;a=rn(1,lim);do{b=rn(1,lim)}while(b==a);r=Math.max(a,b);tx=a+" · "+b;q="mb";o=sh([a,b])}
+else if(k=="s"){var st=v<4?1:v==4?2:v==5?5:10,s0=st*rn(0,4)+(st==1?rn(1,5):0),h=rn(0,3),ar=[];for(var i=0;i<4;i++)ar.push(i==h?"?":s0+i*st);r=s0+h*st;tx=ar.join(" , ");q="ms"}
+else if(k=="o"){if(v==2){a=rn(1,4);b=rn(1,5-a)}else{a=rn(1,5);b=rn(1,5)}r=a+b;em=rep(a,e)+" ➕ "+rep(b,e);q="mo"}
+else if(k=="p"){if(v>=4&&Math.random()<.45){a=rn(2,mx);b=rn(1,a-1);r=a-b;tx=a+" − "+b+" = ?"}else{a=rn(1,mx-1);b=rn(1,mx-a);r=a+b;tx=a+" + "+b+" = ?"}}
+else if(k=="x"){a=rn(1,mx-1);b=rn(1,mx-a);c=a+b;q="ms";var w=Math.random();if(v>=5&&w<.35){r=b;tx=c+" − ? = "+a}else if(w<.7){r=b;tx=a+" + ? = "+c}else{r=a;tx="? + "+b+" = "+c}}
+else if(k=="d"){if(v==6&&Math.random()<.5){x=2*rn(2,15);r=x/2;q="mh"}else{x=v==4?rn(1,5):v==5?rn(2,10):rn(5,25);r=2*x;q="md"}tx=""+x}
+else if(k=="t"){if(v==5){a=[2,5,10][rn(0,2)];b=rn(1,10)}else{a=rn(2,9);b=rn(2,9)}r=a*b;tx=a+" × "+b+" = ?"}
+else{b=rn(2,9);r=rn(2,9);a=b*r;tx=a+" ÷ "+b+" = ?"}
+if(!o){o=[r];var sp=r>20?6:3;while(o.length<4){var z=Math.max(0,r+rn(-sp,sp));if(o.indexOf(z)<0)o.push(z)}o=sh(o)}
+return{r:r,t:tx,e:em,q:q,o:o}}
+function mathg(){if(!MG)MG={n:0,s:0,k:0,c:null};
+if(MG.n>=10)return '<div class="end"><div class="em">'+(MG.s>7?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+MG.s+' '+t("of")+' 10</p><button class="btn" id="again3">'+t("again")+'</button></div>';
+if(!MG.c)MG.c=mkq();var c=MG.c;
+return '<div class="bar"><span>'+(MG.n+1)+' / 10</span><span>'+t("sc")+' : '+MG.s+'</span></div><div class="q">'+(c.e?'<div class="cnt">'+c.e+'</div>':'<div class="mq" dir="ltr">'+c.t+'</div>')+'<p style="margin:0;font-weight:700">'+t(c.q)+'</p><button class="aq ar" data-qa="'+c.q+'">🔊 '+AQ[c.q]+'</button></div><div class="opts">'+c.o.map(function(n){return '<button data-m="'+n+'">'+n+'</button>'}).join("")+'</div>'}
 function initCanvas(){var cv=document.getElementById("cv"),r=cv.getBoundingClientRect(),k=window.devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;var x=cv.getContext("2d");x.scale(k,k);x.lineWidth=r.width/24;x.lineCap=x.lineJoin="round";x.strokeStyle=LC[tsel%4];var dn=0;
 function p(e){var b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
 cv.onpointerdown=function(e){dn=1;cv.setPointerCapture(e.pointerId);var q=p(e);x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[0]+.1,q[1]);x.stroke()};
@@ -107,10 +278,13 @@ cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.lineTo(q[0],q[1]);x.stro
 cv.onpointerup=cv.onpointercancel=function(){dn=0};
 document.getElementById("clr").onclick=function(){x.clearRect(0,0,r.width,r.height)}}
 app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
-if(d.l){lang=d.l}else if(d.a=="home"){view="home"}else if(d.v){view="1";tab="a"}else if(d.t){tab=d.t;if(tab=="g")Q=null}
+if(d.l){lang=d.l}else if(d.a=="home"){view="home";ls=null}else if(d.a=="list"){ls=null}else if(d.v){view=d.v;tab="a";ls=null;MG=null}else if(d.ls!==undefined){ls=+d.ls;st="o";setX()}else if(d.u){st=d.u;if(st=="t")tsel=ls;if(st=="c")MG=null}else if(d.y!==undefined){say(SY()[+d.y])}else if(d.k!==undefined){say(W[ls][+d.k*3])}else if(d.c!==undefined){if(!X.h[+d.c])X.h[+d.c]=X.s[+d.c]==L[ls][0]?"ok":"no"}else if(d.w!==undefined){if(!X.a){X.a=1;X.p=d.w}}else if(d.wl!==undefined){ls=+d.wl;st="r";GM=null}else if(d.x){st=d.x;GM=null;MG=null}else if(d.q!==undefined){say(pw(WL[view][ls][2][+d.q]).a)}else if(d.z!==undefined){if(GM.k)return;GM.k=1;var ok2=d.z==GM.c;b.classList.add(ok2?"ok":"no");if(ok2)GM.s++;else{var g2=app.querySelector('[data-z="'+GM.c+'"]');if(g2)g2.classList.add("ok")}say(GM.c);setTimeout(function(){GM.n++;GM.o=null;GM.k=0;render()},1100);return}else if(b.id=="again2"){GM=null}else if(d.t){tab=d.t;if(tab=="g")Q=null;if(tab=="m")MG=null}
 else if(d.i!==undefined){sel=+d.i;say(L[sel][3])}else if(d.s!==undefined){say(L[+d.s][3])}
 else if(d.n){tsel=(tsel+ +d.n+28)%28}
 else if(b.id=="again"){Q=null}
+else if(b.id=="again3"){MG=null}
+else if(d.qa){say(AQ[d.qa]);return}
+else if(d.m!==undefined){if(MG.k)return;MG.k=1;var ok3=+d.m==MG.c.r;b.classList.add(ok3?"ok":"no");if(ok3){MG.s++;say(String(MG.c.r))}else{var g3=app.querySelector('[data-m="'+MG.c.r+'"]');if(g3)g3.classList.add("ok")}setTimeout(function(){MG.n++;MG.c=null;MG.k=0;render()},1100);return}
 else if(d.o!==undefined){if(Q.locked)return;Q.locked=1;var ok=+d.o==Q.cur.a;b.classList.add(ok?"ok":"no");if(ok){Q.s++;say(L[Q.cur.a][3])}else{var g=app.querySelector('[data-o="'+Q.cur.a+'"]');if(g)g.classList.add("ok")}
 setTimeout(function(){Q.n++;Q.cur=null;Q.locked=0;render()},1100);return}
 else return;render()});
