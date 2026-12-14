@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>J’apprends l’arabe</title>
-<meta name="claude:search" content="Jeu éducatif gratuit pour enfants de 2 à 8 ans qui apprennent l’alphabet arabe. Six niveaux jouables (lettres, mots, puis phrases et dialogues pour les niveaux 5 et 6) aux couleurs des livres de la collection J’apprends l’arabe ; les niveaux 1 et 2 proposent l’alphabet illustré, le traçage des lettres au doigt, des leçons lettre par lettre (formes, syllabes, mots) et un jeu de lettres. Jeu de calcul inclus. Interface en français et en anglais.">
+<meta name="claude:search" content="Jeu éducatif gratuit pour enfants de 2 à 8 ans qui apprennent l’alphabet arabe. Six niveaux progressifs enrichis : alphabet, vocabulaire, lecture, phrases, dialogues et petits textes aux couleurs des livres de la collection J’apprends l’arabe ; les niveaux 1 et 2 proposent l’alphabet illustré, le traçage des lettres au doigt, des leçons lettre par lettre (formes, syllabes, mots) et un jeu de lettres. Jeu de calcul inclus. Interface en français et en anglais.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Cairo:wght@600;800&display=swap">
 <style>
 :root{--bg:#f3f8ff;--card:#fff;--ink:#27304a;--mut:#667089;--line:#dfe6f3;--c:#2f9e4f;
@@ -130,6 +130,151 @@ main>h1,#app>h1{color:var(--c)}
 .cnt{font-size:2.8rem;line-height:1.3;word-break:break-word;min-height:3.6rem}
 .mq{font-size:3.4rem;font-weight:800;line-height:1.3;color:var(--c)}
 @media (max-width:380px){.det.l1 .em{font-size:5rem}.det.l1 .big{font-size:6rem;min-width:88px}}
+
+/* Cadres illustrés agrandis pour les niveaux 1 et 2 */
+.det.l1,.det.l2{
+  grid-template-columns:minmax(118px,.78fr) minmax(0,1.22fr);
+  column-gap:clamp(14px,3vw,28px);
+  padding:16px clamp(16px,3vw,28px);
+  min-height:220px;
+}
+.det.l1 .big,.det.l2 .big{
+  grid-column:1;
+  grid-row:1 / span 3;
+  align-self:center;
+  min-width:0;
+  font-size:clamp(6.5rem,13vw,9rem);
+}
+.det.l1 .em,.det.l2 .em{
+  grid-column:2;
+  justify-self:center;
+  align-self:center;
+  font-size:clamp(5rem,10vw,7.5rem);
+  line-height:1.05;
+}
+.det.l1>div:nth-child(3),.det.l2>div:nth-child(3){
+  grid-column:2;
+  text-align:center;
+  width:100%;
+}
+.det.l1 .w,.det.l2 .w{font-size:clamp(2rem,4vw,2.7rem)}
+.det.l1 .t,.det.l2 .t{font-size:1.05rem}
+.det.l1 .say,.det.l2 .say{grid-column:2;justify-self:center;margin-top:4px}
+@media(max-width:480px){
+  .det.l1,.det.l2{grid-template-columns:minmax(76px,.65fr) minmax(0,1.35fr);gap:8px 12px;padding:12px;min-height:180px}
+  .det.l1 .big,.det.l2 .big{font-size:5.5rem}
+  .det.l1 .em,.det.l2 .em{font-size:4.5rem}
+  .det.l1 .w,.det.l2 .w{font-size:1.8rem}
+}
+
+
+
+/* === Nouvelle direction artistique : livre d'images pour enfants === */
+:root{
+  --bg:#fff8e9;--card:#fffefa;--ink:#35415c;--mut:#71809a;--line:#f0dfc5;
+  --c:#35a66a;
+}
+body{
+  background-color:#fff8e9;
+  background-image:
+    radial-gradient(circle at 8% 9%,rgba(255,194,87,.24) 0 7px,transparent 8px),
+    radial-gradient(circle at 92% 18%,rgba(105,190,224,.22) 0 9px,transparent 10px),
+    radial-gradient(circle at 12% 76%,rgba(235,139,170,.18) 0 8px,transparent 9px),
+    radial-gradient(circle at 88% 82%,rgba(117,190,137,.18) 0 7px,transparent 8px),
+    linear-gradient(180deg,#fff9ed 0%,#f2faff 52%,#fff7eb 100%);
+  background-attachment:fixed;
+}
+main{max-width:960px;padding:18px 18px 54px}
+.top{margin-bottom:12px}
+.back,.lang{border:2px solid #f1dfc4;background:#fffefa;box-shadow:0 4px 0 #ead9bd}
+.back{padding:7px 16px;color:#52617b}
+.lang button{padding:5px 16px}
+.hero{
+  min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  border:5px solid rgba(255,255,255,.92);border-radius:34px;
+  background:linear-gradient(135deg,#43b978 0%,#45a9d9 52%,#9b79d8 100%);
+  box-shadow:0 8px 0 #d9e9dc,0 14px 28px rgba(77,112,139,.14);
+  padding:24px 18px 22px;margin:8px 0 18px;
+}
+.hero .ar{font-size:clamp(2.6rem,7vw,4.1rem);text-shadow:0 4px 0 rgba(38,88,91,.16)}
+.hero h1{font-size:clamp(2rem,5vw,2.8rem);margin:4px 0 0;text-shadow:0 3px 0 rgba(38,88,91,.12)}
+.hero p{font-size:1.08rem;font-weight:700}
+.note{max-width:780px;margin:16px auto 22px;padding:12px 18px;border:2px dashed #f2b34d;border-left:8px solid #f2b34d;background:#fffdf5;box-shadow:0 4px 0 #f4e6c8;border-radius:20px}
+.levels{gap:18px;max-width:850px;margin:0 auto}
+.lv{
+  min-height:178px;border:5px solid rgba(255,255,255,.94);border-radius:30px;
+  padding:40px 14px 17px;
+  background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 78%,#fff));
+  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 45%,#fff),0 12px 20px rgba(62,76,99,.12);
+  text-shadow:0 2px 0 rgba(40,50,70,.13);
+}
+.lv:before{width:145px;height:145px;right:-44px;bottom:-65px;background:rgba(255,255,255,.2)}
+.lv em{width:54px;height:54px;top:9px;left:12px;font-size:2rem;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.lv b{font-size:3.5rem}
+.lv strong{font-size:1.2rem}
+.lv small{font-size:.95rem;background:rgba(255,255,255,.22)}
+h1{letter-spacing:-.02em}
+main>h1,#app>h1{margin:10px 0 8px;font-size:clamp(1.8rem,4vw,2.35rem)}
+.tabs{gap:10px;margin:14px 0 18px}
+.tabs button{border:2px solid #f0dfc5;border-radius:18px;background:#fffefa;box-shadow:0 4px 0 #eadfcf;padding:10px 14px}
+.tabs button.on{background:var(--c);border-color:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#fff)}
+.det,.card,.q,.wg button,.lsn,.grid button,.forms div{
+  background:#fffefa;border-color:color-mix(in srgb,var(--lc,var(--c)) 42%,#fff);
+  box-shadow:0 5px 0 #eee3d2,0 9px 18px rgba(75,86,107,.07);
+}
+.det{border-width:4px;border-radius:30px;padding:20px;min-height:260px}
+.det.l1,.det.l2{
+  grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);
+  gap:12px 26px;padding:22px clamp(20px,4vw,42px);min-height:290px;
+  background:linear-gradient(145deg,#fffefa 0%,#fff8ed 100%);
+}
+.det.l1 .big,.det.l2 .big{font-size:clamp(7rem,15vw,10rem);text-shadow:0 5px 0 rgba(0,0,0,.04)}
+.det.l1 .em,.det.l2 .em{font-size:clamp(6rem,12vw,8rem);filter:drop-shadow(0 7px 5px rgba(68,77,95,.12))}
+.det.l1 .w,.det.l2 .w{font-size:clamp(2.2rem,4vw,3rem)}
+.det.l1 .t,.det.l2 .t{font-size:1.15rem;font-weight:700}
+.say{padding:8px 22px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:1rem}
+.grid{gap:12px}
+.grid button{border-width:3px;border-radius:22px;padding:7px 3px 8px;transition:transform .15s,box-shadow .15s}
+.grid button:active,.wg button:active,.lv:active{transform:translateY(3px)}
+.grid .ar{font-size:clamp(2.5rem,5vw,3.1rem)}
+.grid small{font-size:.88rem;font-weight:700}
+.pad{max-width:440px;border-radius:30px;background:#fffefa;box-shadow:0 6px 0 #eee3d2}
+.btn{padding:9px 23px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#6b6b6b)}
+.btn.o{background:#fffefa;border:2px solid #eee0cb;box-shadow:0 4px 0 #eadfcf}
+.q{border-radius:28px;padding:20px;border-width:4px}
+.q .em{font-size:clamp(5rem,12vw,7rem);filter:drop-shadow(0 5px 4px rgba(0,0,0,.1))}
+.opts{gap:14px}
+.opts button{background:#fffefa;border:3px solid #eee0cb;border-radius:24px;box-shadow:0 5px 0 #eadfcf}
+.card{border-radius:26px;padding:18px;margin-bottom:16px}
+.card .em{font-size:4.2rem}
+.card .w{font-size:2.4rem}
+.lsn{border-radius:20px;padding:14px 18px;margin-bottom:11px;border-width:2px;text-align:left;box-shadow:0 4px 0 #eee3d2}
+.wg{gap:14px}
+.wg button{border-width:3px;border-radius:24px;padding:14px 10px;box-shadow:0 5px 0 #eee3d2}
+.wg .em{font-size:clamp(3rem,7vw,4.5rem);line-height:1.2;margin-bottom:5px}
+.wg .w{font-size:2.2rem}
+.wg small,.wg .t{font-size:1rem;font-weight:700}
+.hint{font-size:1.05rem;font-weight:700;margin:8px 0 14px}
+.bar{background:#fffefa;border:2px solid #f0e4d1;border-radius:99px;padding:8px 14px}
+.end{background:#fffefa;border:3px dashed #efc56c;border-radius:28px;padding:28px 18px;margin-top:14px}
+@media(max-width:560px){
+  main{padding:12px 12px 40px}
+  .hero{min-height:165px;border-radius:26px;padding:18px 12px}
+  .levels{gap:12px}
+  .lv{min-height:160px;padding:38px 8px 14px;border-radius:24px}
+  .lv em{width:44px;height:44px;font-size:1.6rem}
+  .det.l1,.det.l2{grid-template-columns:minmax(92px,.72fr) minmax(0,1.28fr);gap:9px 12px;padding:14px;min-height:220px}
+  .det.l1 .big,.det.l2 .big{font-size:5.8rem}
+  .det.l1 .em,.det.l2 .em{font-size:4.8rem}
+  .det.l1 .w,.det.l2 .w{font-size:1.8rem}
+  .det.l1 .t,.det.l2 .t{font-size:.95rem}
+  .grid{grid-template-columns:repeat(4,1fr);gap:8px}
+  .tabs button{padding:8px 10px}
+}
+@media(min-width:700px){
+  .wg{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
@@ -138,8 +283,8 @@ main>h1,#app>h1{color:var(--c)}
 var L=[["ا","Alif","🐰","أَرْنَب","lapin","rabbit"],["ب","Bā’","🦆","بَطَّة","canard","duck"],["ت","Tā’","🍎","تُفَّاحَة","pomme","apple"],["ث","Thā’","🦊","ثَعْلَب","renard","fox"],["ج","Jīm","🐫","جَمَل","chameau","camel"],["ح","Ḥā’","🐴","حِصَان","cheval","horse"],["خ","Khā’","🐑","خَرُوف","mouton","sheep"],["د","Dāl","🐻","دُبّ","ours","bear"],["ذ","Dhāl","🌽","ذُرَة","maïs","corn"],["ر","Rā’","🪶","رِيشَة","plume","feather"],["ز","Zāy","🦒","زَرَافَة","girafe","giraffe"],["س","Sīn","🐟","سَمَكَة","poisson","fish"],["ش","Shīn","🌳","شَجَرَة","arbre","tree"],["ص","Ṣād","🚀","صَارُوخ","fusée","rocket"],["ض","Ḍād","🐸","ضِفْدَع","grenouille","frog"],["ط","Ṭā’","✈️","طَائِرَة","avion","airplane"],["ظ","Ẓā’","✉️","ظَرْف","enveloppe","envelope"],["ع","ʿAyn","👁️","عَيْن","œil","eye"],["غ","Ghayn","☁️","غَيْمَة","nuage","cloud"],["ف","Fā’","🐘","فِيل","éléphant","elephant"],["ق","Qāf","🐒","قِرْد","singe","monkey"],["ك","Kāf","🐶","كَلْب","chien","dog"],["ل","Lām","🍋","لَيْمُونَة","citron","lemon"],["م","Mīm","🍌","مَوْزَة","banane","banana"],["ن","Nūn","🐯","نَمِر","tigre","tiger"],["ه","Hā’","📞","هَاتِف","téléphone","phone"],["و","Wāw","🌹","وَرْدَة","rose","rose"],["ي","Yā’","✋","يَد","main","hand"]];
 var COL=["#2f9e4f","#2f7fd8","#f28c1e","#8b4fc2","#e0457b","#14a3a0"],AGE=["2–3","3–4","4–5","5–6","6–7","7–8"],LC=["#8b4fc2","#16a34a","#ea8a0c","#0d9488"];
 var TH={fr:["Alphabet","Leçons","Lecture","Les mots","Les phrases","Dialogues"],en:["Alphabet","Lessons","Reading","Words","Sentences","Dialogues"]},IC=["🐰","✏️","📖","🏠","💬","🗣️"];
-var S={fr:{m:"Calcul",mc:"Combien y en a-t-il ?",mq:"Quel est le résultat ?",ma:"Quel nombre vient juste après ?",mv:"Quel nombre vient juste avant ?",mb:"Quel est le plus grand nombre ?",ms:"Quel nombre manque ?",mo:"Combien y en a-t-il en tout ?",md:"Quel est le double de ce nombre ?",mh:"Quelle est la moitié de ce nombre ?",sub:"Ton cadeau pour apprendre l’arabe en jouant",note:"Chers parents : choisissez le niveau du livre de votre enfant. Aucun compte, aucune publicité.",lvl:"Niveau",yrs:"ans",soon:"Bientôt",home:"Accueil",a:"Alphabet",t:"Tracer",g:"Jeu",tap:"Touche une lettre pour l’entendre",say:"🔊 Écouter",tr:"Trace la lettre avec ton doigt",clr:"Effacer",nx:"Lettre suivante",pv:"Lettre précédente",q:"Par quelle lettre commence ce mot ?",sc:"Score",bravo:"Bravo !",again:"Rejouer",of:"sur",lessons:"Leçons",pickl:"Choisis une leçon",q2:"Quel est ce mot en arabe ?",q3:"Quelle est cette phrase en arabe ?",pick:"Choisis une lettre : une leçon par lettre",so:"Observe",st:"Trace",sp:"Entraîne-toi",sr:"Lis",f0:"Isolée",f1:"Initiale",f2:"Médiane",f3:"Finale",nj:"Cette lettre ne se lie pas à la lettre suivante.",e1:"Lis chaque syllabe",e2:"Trouve la lettre (3 fois)",e3:"Quelle est la lettre manquante au début du mot ?"},
-en:{m:"Maths",mc:"How many are there?",mq:"What is the answer?",ma:"Which number comes right after?",mv:"Which number comes right before?",mb:"Which number is bigger?",ms:"Which number is missing?",mo:"How many are there in total?",md:"What is double this number?",mh:"What is half of this number?",sub:"Your gift to learn Arabic while playing",note:"Dear parents: pick your child’s book level. No account, no ads.",lvl:"Level",yrs:"years",soon:"Soon",home:"Home",a:"Alphabet",t:"Trace",g:"Game",tap:"Tap a letter to hear it",say:"🔊 Listen",tr:"Trace the letter with your finger",clr:"Clear",nx:"Next letter",pv:"Previous letter",q:"Which letter does this word start with?",sc:"Score",bravo:"Well done!",again:"Play again",of:"out of",lessons:"Lessons",pickl:"Pick a lesson",q2:"Which Arabic word is this?",q3:"Which Arabic sentence is this?",pick:"Pick a letter: one lesson per letter",so:"Look",st:"Trace",sp:"Practice",sr:"Read",f0:"Isolated",f1:"Initial",f2:"Medial",f3:"Final",nj:"This letter does not join the next one.",e1:"Read each syllable",e2:"Find the letter (3 times)",e3:"Which letter is missing at the start of the word?"}};
+var S={fr:{m:"Calcul",mc:"Combien y en a-t-il ?",mq:"Quel est le résultat ?",ma:"Quel nombre vient juste après ?",mv:"Quel nombre vient juste avant ?",mb:"Quel est le plus grand nombre ?",ms:"Quel nombre manque ?",mo:"Combien y en a-t-il en tout ?",md:"Quel est le double de ce nombre ?",mh:"Quelle est la moitié de ce nombre ?",sub:"Ton cadeau pour apprendre l’arabe en jouant",note:"Chers parents : choisissez le niveau du livre de votre enfant. Aucun compte, aucune publicité.",lvl:"Niveau",yrs:"ans",soon:"Bientôt",home:"Accueil",a:"Alphabet",t:"Tracer",g:"Jeu",v:"Mots",tap:"Touche une lettre pour l’entendre",say:"🔊 Écouter",tr:"Trace la lettre avec ton doigt",clr:"Effacer",nx:"Lettre suivante",pv:"Lettre précédente",q:"Par quelle lettre commence ce mot ?",sc:"Score",bravo:"Bravo !",again:"Rejouer",of:"sur",lessons:"Leçons",pickl:"Choisis une leçon",q2:"Quel est ce mot en arabe ?",q3:"Quelle est cette phrase en arabe ?",pick:"Choisis une lettre : une leçon par lettre",so:"Observe",st:"Trace",sp:"Entraîne-toi",sr:"Lis",f0:"Isolée",f1:"Initiale",f2:"Médiane",f3:"Finale",nj:"Cette lettre ne se lie pas à la lettre suivante.",e1:"Lis chaque syllabe",e2:"Trouve la lettre (3 fois)",e3:"Quelle est la lettre manquante au début du mot ?"},
+en:{m:"Maths",mc:"How many are there?",mq:"What is the answer?",ma:"Which number comes right after?",mv:"Which number comes right before?",mb:"Which number is bigger?",ms:"Which number is missing?",mo:"How many are there in total?",md:"What is double this number?",mh:"What is half of this number?",sub:"Your gift to learn Arabic while playing",note:"Dear parents: pick your child’s book level. No account, no ads.",lvl:"Level",yrs:"years",soon:"Soon",home:"Home",a:"Alphabet",t:"Trace",g:"Game",v:"Words",tap:"Tap a letter to hear it",say:"🔊 Listen",tr:"Trace the letter with your finger",clr:"Clear",nx:"Next letter",pv:"Previous letter",q:"Which letter does this word start with?",sc:"Score",bravo:"Well done!",again:"Play again",of:"out of",lessons:"Lessons",pickl:"Pick a lesson",q2:"Which Arabic word is this?",q3:"Which Arabic sentence is this?",pick:"Pick a letter: one lesson per letter",so:"Look",st:"Trace",sp:"Practice",sr:"Read",f0:"Isolated",f1:"Initial",f2:"Medial",f3:"Final",nj:"This letter does not join the next one.",e1:"Read each syllable",e2:"Find the letter (3 times)",e3:"Which letter is missing at the start of the word?"}};
 var lang=/^fr/i.test(navigator.language||"")?"fr":"en",view="home",tab="a",sel=0,tsel=0,Q=null,app=document.getElementById("app");
 function t(k){return S[lang][k]}
 var WL={3:[
@@ -198,6 +343,36 @@ WL[6]=[
 ["En ville et au marché","In town and at the market",["نَذْهَب إِلَى السُّوق مَعَ أُمِّي.|nadhhab ilâ as-soûq ma‘a oummî|Nous allons au marché avec ma mère.||🛒","أَشْتَرِي الْخُضَار وَالْفَاكِهَة.|ashtarî al-khoudâr wa-l-fâkiha|J’achète des légumes et des fruits.||🥕","كَمْ ثَمَن هَذَا؟|kam thaman hâdhâ ?|Combien ça coûte ?||💰","الطَّبِيب فِي الْمُسْتَشْفَى.|at-tabîb fî al-moustashfâ|Le médecin est à l’hôpital.||🏥"]],
 ["La politesse et les formules","Politeness",["الْحَمْدُ لِلَّه، أَنَا بِخَيْر.|al-hamdou li-llâh, ana bi-khayr|Dieu merci, je vais bien.||🤲","تَفَضَّل، اِجْلِس هُنَا.|tafaddal, idjlis hounâ|Je t’en prie, assieds-toi ici.||🪑","شُكْرًا جَزِيلًا يَا صَدِيقِي.|choukran djazîlan yâ sadîqî|Merci beaucoup, mon ami.||🙏","إِلَى اللِّقَاء، أَرَاكَ غَدًا.|ilâ al-liqâ’, arâka ghadan|À bientôt, je te vois demain.||👋"]],
 ["Dialogue : je rencontre un ami","Dialogue: I meet a friend",["السَّلَامُ عَلَيْكُمْ!|as-salâmou ‘alaykoum|Sara : Que la paix soit sur vous !||👧","وَعَلَيْكُمُ السَّلَامُ!|wa ‘alaykoumou as-salâm|Ahmed : Et sur vous la paix !||👦","مَا اسْمُكَ؟|mâ ismouka|Sara : Comment t’appelles-tu ?||❓","اِسْمِي أَحْمَد. وَأَنْتِ؟|ismî Ahmad. wa-anti|Ahmed : Je m’appelle Ahmed. Et toi ?||🙋","اِسْمِي سَارَة. تَشَرَّفْنَا!|ismî Sâra. tasharrafnâ|Sara : Je m’appelle Sara. Enchantée !||🤝"]]];
+// Contenus complémentaires : progression graduelle par âge.
+WL[3].push(
+["Les lettres solaires et lunaires","Sun and moon letters",["الشَّمْس|ach-chams|le soleil|the sun|☀️","النُّور|an-noûr|la lumière|the light|💡","السَّمَك|as-samak|le poisson|the fish|🐟","الْقَمَر|al-qamar|la lune|the moon|🌙"]],
+["La hamza au début du mot","Hamza at the beginning",["أَسَد|asad|un lion|a lion|🦁","إِبْرِيق|ibrîq|une théière|a jug|🫖","أُمّ|oumm|une mère|a mother|👩","إِسْم|ism|un nom|a name|🏷️"]],
+["La voyelle finale","The final vowel",["كِتَابٌ|kitâboun|un livre|a book|📘","قَلَمٌ|qalamoun|un stylo|a pen|✏️","بَيْتٌ|baytoun|une maison|a house|🏠","وَلَدٌ|waladoun|un garçon|a boy|👦"]],
+["L’alif maqṣūra","Alif maqṣura",["فَتَى|fatâ|un jeune garçon|a young boy|🧒","هُدَى|houdâ|un prénom|a name|🌟","عَصَا|‘asâ|un bâton|a stick|🪄","مُسْتَشْفَى|moustachfâ|un hôpital|a hospital|🏥"]],
+["Révision : lis et comprends","Review: read and understand",["فِي الْبَيْتِ بَابٌ|fî al-bayti bâboun|Dans la maison, il y a une porte|There is a door in the house|🚪","الْقِطَّةُ تَحْتَ الْكُرْسِيِّ|al-qittatou tahta al-koursiyy|Le chat est sous la chaise|The cat is under the chair|🐱","أَنَا أَقْرَأُ كِتَابًا|ana aqra’ou kitâban|Je lis un livre|I am reading a book|📖","الشَّمْسُ فِي السَّمَاءِ|ach-chamsou fî as-samâ’|Le soleil est dans le ciel|The sun is in the sky|🌞"]]
+);
+WL[4].push(
+["Les fruits et les légumes","Fruit and vegetables",["بُرْتُقَال|bourtouqâl|une orange|an orange|🍊","عِنَب|‘inab|du raisin|grapes|🍇","جَزَر|jazar|des carottes|carrots|🥕","خِيَار|khiyâr|un concombre|a cucumber|🥒","بَطَاطَا|batâta|une pomme de terre|a potato|🥔","فَرَاوِلَة|farâwila|une fraise|a strawberry|🍓"]],
+["Les positions","Positions",["فَوْقَ|fawqa|au-dessus de|above|⬆️","تَحْتَ|tahta|sous|under|⬇️","أَمَامَ|amâma|devant|in front of|➡️","خَلْفَ|khalfa|derrière|behind|⬅️","دَاخِلَ|dâkhila|à l’intérieur de|inside|🏠","بِجَانِبِ|bijânibi|à côté de|next to|↔️"]],
+["Les jours de la semaine","Days of the week",["الأَحَد|al-ahad|dimanche|Sunday|📅","الاثْنَيْن|al-ithnayn|lundi|Monday|📅","الثُّلَاثَاء|ath-thoulâthâ’|mardi|Tuesday|📅","الأَرْبِعَاء|al-arbi‘â’|mercredi|Wednesday|📅","الخَمِيس|al-khamîs|jeudi|Thursday|📅","الجُمُعَة|al-djoumou‘a|vendredi|Friday|🕌","السَّبْت|as-sabt|samedi|Saturday|🌞"]],
+["Les émotions","Feelings",["سَعِيد|sa‘îd|content|happy|😊","حَزِين|hazîn|triste|sad|😢","غَاضِب|ghâdib|fâché|angry|😠","خَائِف|khâ’if|effrayé|afraid|😟","مُتْعَب|mout‘ab|fatigué|tired|😴","مَرِيض|marîd|malade|ill|🤒"]],
+["Décrire une chose","Describe something",["الْوَرْدَةُ جَمِيلَةٌ|al-wardatou jamîlatoun|La fleur est jolie|The flower is beautiful|🌹","الْحَقِيبَةُ جَدِيدَةٌ|al-haqîbatou jadîdatoun|Le sac est neuf|The bag is new|🎒","الْمَاءُ بَارِدٌ|al-mâ’ou bâridoun|L’eau est froide|The water is cold|💧","الطَّعَامُ لَذِيذٌ|at-ta‘âmou ladhîdhoun|Le repas est délicieux|The food is delicious|😋"]]
+);
+WL[5].push(
+["Le masculin et le féminin","Masculine and feminine",["هَذَا وَلَدٌ صَغِيرٌ.|hâdhâ waladoun saghîr|Voici un petit garçon.||👦","هَذِهِ بِنْتٌ صَغِيرَةٌ.|hâdhihi bintoun saghîra|Voici une petite fille.||👧","هَذَا كِتَابٌ جَدِيدٌ.|hâdhâ kitâboun jadîd|Voici un livre neuf.||📘","هَذِهِ حَقِيبَةٌ جَدِيدَةٌ.|hâdhihi haqîbatoun jadîda|Voici un sac neuf.||🎒"]],
+["Les prépositions","Prepositions",["الْكِتَابُ فَوْقَ الطَّاوِلَةِ.|al-kitâbou fawqa at-tâwila|Le livre est sur la table.||📖","الْقِطَّةُ تَحْتَ السَّرِيرِ.|al-qittatou tahta as-sarîr|Le chat est sous le lit.||🐱","أَنَا فِي الْبَيْتِ.|ana fî al-bayt|Je suis dans la maison.||🏠","الْمَدْرَسَةُ بِجَانِبِ الْحَدِيقَةِ.|al-madrasa bijânib al-hadîqa|L’école est à côté du jardin.||🏫"]],
+["Au passé : hier","Past tense: yesterday",["أَمْسِ ذَهَبْتُ إِلَى الْمَدْرَسَةِ.|amsi dhahabtou ilâ al-madrasa|Hier, je suis allé à l’école.||🏫","أَمْسِ لَعِبْتُ مَعَ صَدِيقِي.|amsi la‘ibtou ma‘a sadîqî|Hier, j’ai joué avec mon ami.||⚽","أَمْسِ قَرَأْتُ قِصَّةً.|amsi qara’tou qissatan|Hier, j’ai lu une histoire.||📚","أَمْسِ زُرْتُ جَدَّتِي.|amsi zourtou djaddatî|Hier, j’ai rendu visite à ma grand-mère.||👵"]],
+["Relier deux idées","Connect two ideas",["أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا مُفِيدَةٌ.|ouhibbou al-qirâ’ata li’annahâ moufîda|J’aime la lecture parce qu’elle est utile.||📚","أَلْعَبُ ثُمَّ أَدْرُسُ.|al‘abou thoumma adrous|Je joue puis j’étudie.||🎲","أَغْسِلُ يَدَيَّ قَبْلَ الطَّعَامِ.|aghsilou yadayya qabla at-ta‘âm|Je me lave les mains avant le repas.||🧼","أَذْهَبُ إِلَى الْحَدِيقَةِ وَأَلْعَبُ.|adhhabou ilâ al-hadîqa wa-al‘ab|Je vais au jardin et je joue.||🌳"]],
+["Petit texte : ma journée","Short text: my day",["أَسْتَيْقِظُ صَبَاحًا.|astayqizou sabâhan|Je me réveille le matin.||🌅","أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي.|atanâwalou al-foutoûra ma‘a ousratî|Je prends le petit-déjeuner avec ma famille.||🥣","أَذْهَبُ إِلَى الْمَدْرَسَةِ.|adhhabou ilâ al-madrasa|Je vais à l’école.||🎒","أَعُودُ إِلَى الْبَيْتِ مَسَاءً.|a‘oûdou ilâ al-bayti masâ’an|Je rentre à la maison le soir.||🏡"]]
+);
+WL[6].push(
+["Dialogue : à l’école","Dialogue: at school",["صَبَاحُ الْخَيْرِ يَا أُسْتَاذُ.|sabâhou al-khayri yâ oustâdh|Élève : Bonjour, monsieur.||🏫","صَبَاحُ النُّورِ. كَيْفَ حَالُكَ؟|sabâhou an-noûr. kayfa hâlouk|Professeur : Bonjour. Comment vas-tu ?||👨‍🏫","أَنَا بِخَيْرٍ، شُكْرًا.|ana bi-khayr, choukran|Élève : Je vais bien, merci.||🙂","اِفْتَحْ كِتَابَكَ مِنْ فَضْلِكَ.|iftah kitâbaka min fadlik|Professeur : Ouvre ton livre, s’il te plaît.||📖"]],
+["Dialogue : demander son chemin","Dialogue: asking for directions",["عَفْوًا، أَيْنَ الْمَكْتَبَةُ؟|‘afwan, ayna al-maktaba|Excusez-moi, où est la bibliothèque ?||📚","الْمَكْتَبَةُ بِجَانِبِ الْمَدْرَسَةِ.|al-maktaba bijânib al-madrasa|La bibliothèque est à côté de l’école.||🏫","هَلْ هِيَ بَعِيدَةٌ؟|hal hiya ba‘îda|Est-elle loin ?||❓","لَا، هِيَ قَرِيبَةٌ. شُكْرًا!|lâ, hiya qarîba. choukran|Non, elle est proche. Merci !||😊"]],
+["Décrire sa chambre","Describe your room",["غُرْفَتِي صَغِيرَةٌ وَلَكِنَّهَا جَمِيلَةٌ.|ghourfatî saghîra wa-lâkinna-hâ jamîla|Ma chambre est petite mais jolie.||🛏️","فِيهَا سَرِيرٌ وَمَكْتَبٌ.|fîhâ sarîroun wa-maktab|Il y a un lit et un bureau.||🛌","كِتَابِي فَوْقَ الْمَكْتَبِ.|kitâbî fawqa al-maktab|Mon livre est sur le bureau.||📘","أُرَتِّبُ غُرْفَتِي كُلَّ يَوْمٍ.|ourattibou ghourfatî kulla yawm|Je range ma chambre chaque jour.||🧹"]],
+["Raconter au futur","Talk about the future",["غَدًا سَأَذْهَبُ إِلَى الْحَدِيقَةِ.|ghadan sa-adhhabou ilâ al-hadîqa|Demain, j’irai au jardin.||🌳","سَأَلْعَبُ مَعَ أَصْدِقَائِي.|sa-al‘abou ma‘a asdiqâ’î|Je jouerai avec mes amis.||⚽","سَأَقْرَأُ قِصَّةً جَدِيدَةً.|sa-aqra’ou qissatan jadîda|Je lirai une nouvelle histoire.||📖","ثُمَّ سَأَزُورُ جَدِّي.|thoumma sa-azoûrou djaddî|Puis, je rendrai visite à mon grand-père.||👴"]],
+["Petit texte : une sortie","Short text: an outing",["فِي يَوْمِ الْعُطْلَةِ ذَهَبْنَا إِلَى الْبَحْرِ.|fî yawmi al-‘outla dhahabnâ ilâ al-bahr|Pendant les vacances, nous sommes allés à la mer.||🌊","كَانَ الْجَوُّ جَمِيلًا وَالشَّمْسُ مُشْرِقَةً.|kâna al-djaww jamîlan wa-ach-chams mou chriqa|Il faisait beau et le soleil brillait.||☀️","لَعِبْنَا عَلَى الرَّمْلِ وَجَمَعْنَا الأَصْدَافَ.|la‘ibnâ ‘alâ ar-raml wa-djama‘nâ al-asdâf|Nous avons joué sur le sable et ramassé des coquillages.||🐚","عُدْنَا إِلَى الْبَيْتِ سُعَدَاءَ.|‘oudnâ ilâ al-bayti sou‘adâ’|Nous sommes rentrés heureux à la maison.||🏡"]]
+);
+
 function pw(s){var a=s.split("|");return{a:a[0],t:a[1],f:a[2],e:a[3]||a[2],m:a[4]||"•"}}
 var GM=null;
 function lvw(){var D=WL[view],Z=+view-1,n=lang=="fr"?0:1;
@@ -222,7 +397,7 @@ X={s:sh([c,c,c].concat(p.slice(0,5))),h:{},a:0,o:sh([c].concat(p.slice(0,3)))}}
 function lv2(){var d=L[ls===null?0:ls];
 if(ls===null)return hdr(1)+'<h1>'+t("lvl")+' 2 · '+AGE[1]+' '+t("yrs")+'</h1><p class="hint">'+t("pick")+'</p><div class="grid">'+L.map(function(x,i){return '<button data-ls="'+i+'" style="--lc:'+LC[i%4]+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'}).join("")+'</div>';
 var h=hdr(1).replace('data-a="home">← '+t("home"),'data-a="list">← '+t("lessons"))+'<h1>'+(ls+1)+' · '+d[1]+'</h1><div class="tabs">'+["o","t","p","r","c"].map(function(k){return '<button data-u="'+k+'" class="'+(st==k?"on":"")+'">'+t(k=="c"?"m":"s"+k)+'</button>'}).join("")+'</div><div style="--lc:'+LC[ls%4]+'">';
-if(st=="o")h+='<div class="det"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(ls)+'</div></div><button class="say" data-s="'+ls+'">'+t("say")+'</button></div><div class="forms">'+[0,1,2,3].map(function(k){return '<div><span class="ar">'+F(d[0],k)+'</span><small>'+t("f"+k)+'</small></div>'}).join("")+'</div>'+("ادذرزو".indexOf(d[0])>=0?'<p class="hint">'+t("nj")+'</p>':"");
+if(st=="o")h+='<div class="det l2"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(ls)+'</div></div><button class="say" data-s="'+ls+'">'+t("say")+'</button></div><div class="forms">'+[0,1,2,3].map(function(k){return '<div><span class="ar">'+F(d[0],k)+'</span><small>'+t("f"+k)+'</small></div>'}).join("")+'</div>'+("ادذرزو".indexOf(d[0])>=0?'<p class="hint">'+t("nj")+'</p>':"");
 if(st=="t")h+='<p class="hint">'+t("tr")+'</p><div class="pad"><div class="g ar">'+d[0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn" id="clr">'+t("clr")+'</button></div>';
 if(st=="p"){var s=SY(),x=ls==26?["oua","ou","oui"]:[P[ls]+"a",P[ls]+"ou",P[ls]+"i"],f=0,w=strip(d[3]);for(var k in X.h)if(X.h[k]=="ok")f++;
 h+='<div class="card"><b>1 · '+t("e1")+'</b><div class="syl">'+s.map(function(y,k){return '<button data-y="'+k+'"><span class="ar">'+y+'</span><small>'+x[k]+'</small></button>'}).join("")+'</div></div><div class="card"><b>2 · '+t("e2")+' '+f+'/3</b><div class="circ">'+X.s.map(function(y,i){return '<button class="ar '+(X.h[i]||"")+'" data-c="'+i+'">'+y+'</button>'}).join("")+'</div></div><div class="card"><b>3 · '+t("e3")+'</b><div class="em">'+d[2]+'</div><div class="w ar">'+(X.a?'<span style="color:var(--lc)">'+w[0]+'</span>':'<span class="bl">؟</span>')+w.slice(1)+'</div><div class="opts">'+X.o.map(function(y){return '<button class="ar '+(X.a?(y==d[0]?"ok":y==X.p?"no":""):"")+'" data-w="'+y+'">'+y+'</button>'}).join("")+'</div></div>'}
@@ -239,11 +414,12 @@ for(var i=0;i<6;i++){h+='<button class="lv" style="--c:'+COL[i]+'" data-v="'+(i+
 app.innerHTML=h+'</div>';return}
 if(view>2&&view<7){app.innerHTML=lvw();return}
 if(view=="2"){app.innerHTML=lv2();if(ls!==null&&st=="t")initCanvas();return}
-var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g","m"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
+var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g","v","m"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
 if(tab=="a"){var d=L[sel],lc=LC[sel%4];h+='<div class="det l1" style="--lc:'+lc+'"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(sel)+'</div></div><button class="say" data-s="'+sel+'">'+t("say")+'</button></div><p class="hint">'+t("tap")+'</p><div class="grid">';
 L.forEach(function(x,i){h+='<button data-i="'+i+'" style="--lc:'+LC[i%4]+'" class="'+(i==sel?"on":"")+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'});h+='</div>'}
 if(tab=="t"){h+='<p class="hint">'+t("tr")+'</p><div class="pad" style="--lc:'+LC[tsel%4]+'"><div class="g ar">'+L[tsel][0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn o" data-n="-1">→</button><button class="btn" id="clr">'+t("clr")+'</button><button class="btn o" data-n="1">←</button></div>'}
 if(tab=="g"){h+=game()}
+if(tab=="v"){var vw=W[sel];h+='<p class="hint">'+(lang=="fr"?"Découvre deux mots qui commencent par cette lettre.":"Discover two words that begin with this letter.")+'</p><div class="wg">'+[0,1].map(function(k){return '<button data-k="'+k+'"><span class="em">'+L[sel][2]+'</span><span class="w ar">'+vw[k*3]+'</span><small>'+vw[k*3+(lang=="fr"?1:2)]+'</small><span class="t">'+(lang=="fr"?"Écouter":"Listen")+'</span></button>'}).join("")+'</div>'}
 if(tab=="m"){h+=mathg()}
 app.innerHTML=h;if(tab=="t")initCanvas()}
 function game(){if(!Q)Q={n:0,s:0,locked:0,cur:null};if(Q.n>=10){return '<div class="end"><div class="em">'+(Q.s>7?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+Q.s+' '+t("of")+' 10</p><button class="btn" id="again">'+t("again")+'</button></div>'}
@@ -278,7 +454,7 @@ cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.lineTo(q[0],q[1]);x.stro
 cv.onpointerup=cv.onpointercancel=function(){dn=0};
 document.getElementById("clr").onclick=function(){x.clearRect(0,0,r.width,r.height)}}
 app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
-if(d.l){lang=d.l}else if(d.a=="home"){view="home";ls=null}else if(d.a=="list"){ls=null}else if(d.v){view=d.v;tab="a";ls=null;MG=null}else if(d.ls!==undefined){ls=+d.ls;st="o";setX()}else if(d.u){st=d.u;if(st=="t")tsel=ls;if(st=="c")MG=null}else if(d.y!==undefined){say(SY()[+d.y])}else if(d.k!==undefined){say(W[ls][+d.k*3])}else if(d.c!==undefined){if(!X.h[+d.c])X.h[+d.c]=X.s[+d.c]==L[ls][0]?"ok":"no"}else if(d.w!==undefined){if(!X.a){X.a=1;X.p=d.w}}else if(d.wl!==undefined){ls=+d.wl;st="r";GM=null}else if(d.x){st=d.x;GM=null;MG=null}else if(d.q!==undefined){say(pw(WL[view][ls][2][+d.q]).a)}else if(d.z!==undefined){if(GM.k)return;GM.k=1;var ok2=d.z==GM.c;b.classList.add(ok2?"ok":"no");if(ok2)GM.s++;else{var g2=app.querySelector('[data-z="'+GM.c+'"]');if(g2)g2.classList.add("ok")}say(GM.c);setTimeout(function(){GM.n++;GM.o=null;GM.k=0;render()},1100);return}else if(b.id=="again2"){GM=null}else if(d.t){tab=d.t;if(tab=="g")Q=null;if(tab=="m")MG=null}
+if(d.l){lang=d.l}else if(d.a=="home"){view="home";ls=null}else if(d.a=="list"){ls=null}else if(d.v){view=d.v;tab="a";ls=null;MG=null}else if(d.ls!==undefined){ls=+d.ls;st="o";setX()}else if(d.u){st=d.u;if(st=="t")tsel=ls;if(st=="c")MG=null}else if(d.y!==undefined){say(SY()[+d.y])}else if(d.k!==undefined){say(view=="1"?W[sel][+d.k*3]:W[ls][+d.k*3])}else if(d.c!==undefined){if(!X.h[+d.c])X.h[+d.c]=X.s[+d.c]==L[ls][0]?"ok":"no"}else if(d.w!==undefined){if(!X.a){X.a=1;X.p=d.w}}else if(d.wl!==undefined){ls=+d.wl;st="r";GM=null}else if(d.x){st=d.x;GM=null;MG=null}else if(d.q!==undefined){say(pw(WL[view][ls][2][+d.q]).a)}else if(d.z!==undefined){if(GM.k)return;GM.k=1;var ok2=d.z==GM.c;b.classList.add(ok2?"ok":"no");if(ok2)GM.s++;else{var g2=app.querySelector('[data-z="'+GM.c+'"]');if(g2)g2.classList.add("ok")}say(GM.c);setTimeout(function(){GM.n++;GM.o=null;GM.k=0;render()},1100);return}else if(b.id=="again2"){GM=null}else if(d.t){tab=d.t;if(tab=="g")Q=null;if(tab=="m")MG=null}
 else if(d.i!==undefined){sel=+d.i;say(L[sel][3])}else if(d.s!==undefined){say(L[+d.s][3])}
 else if(d.n){tsel=(tsel+ +d.n+28)%28}
 else if(b.id=="again"){Q=null}
