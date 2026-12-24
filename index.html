@@ -1,470 +1,183 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>J’apprends l’arabe</title>
-<meta name="claude:search" content="Jeu éducatif gratuit pour enfants de 2 à 8 ans qui apprennent l’alphabet arabe. Six niveaux progressifs enrichis : alphabet, vocabulaire, lecture, phrases, dialogues et petits textes aux couleurs des livres de la collection J’apprends l’arabe ; les niveaux 1 et 2 proposent l’alphabet illustré, le traçage des lettres au doigt, des leçons lettre par lettre (formes, syllabes, mots) et un jeu de lettres. Jeu de calcul inclus. Interface en français et en anglais.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Cairo:wght@600;800&display=swap">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gestion des situations de travaux</title>
 <style>
-:root{--bg:#f3f8ff;--card:#fff;--ink:#27304a;--mut:#667089;--line:#dfe6f3;--c:#2f9e4f;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171b2b;--card:#222840;--ink:#f1f3fb;--mut:#a7aec8;--line:#363e5e}}
-:root[data-theme="dark"]{--bg:#171b2b;--card:#222840;--ink:#f1f3fb;--mut:#a7aec8;--line:#363e5e}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Baloo 2","Trebuchet MS",system-ui,sans-serif;font-size:17px;line-height:1.35}
-.ar{font-family:"Cairo","Noto Naskh Arabic","Geeza Pro",serif;direction:rtl}
-main{max-width:760px;margin:0 auto;padding:14px 16px 40px}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-button:focus-visible{outline:3px solid var(--c);outline-offset:2px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.lang{display:flex;border:2px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card)}
-.lang button{padding:2px 14px;font-weight:700;color:var(--mut)}
-.lang button.on{background:var(--c);color:#fff}
-.back{font-weight:700;padding:4px 14px;border-radius:99px;background:var(--card);border:2px solid var(--line)}
-h1{font-size:2rem;line-height:1.1;margin:6px 0 2px;font-weight:800}
-.hero{text-align:center;padding:10px 0 6px}
-.hero .ar{font-size:3rem;font-weight:800;color:var(--c);line-height:1.3}
-.hero p{margin:0;color:var(--mut)}
-.note{background:var(--card);border:3px solid #f28c1e;border-radius:18px;padding:10px 14px;margin:12px 0 18px;font-size:.95rem}
-.levels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.lv{position:relative;border-radius:22px;padding:14px 12px 12px;color:#fff;text-align:center;background:var(--c);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .12s}
-.lv:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
-.lv b{display:block;font-size:3.2rem;line-height:1;font-weight:800}
-.lv span{display:block;font-weight:700}
-.lv small{display:block;opacity:.92}
-.lv:disabled{cursor:default;filter:saturate(.7);opacity:.88}
-.lv i{font-style:normal;position:absolute;top:6px;right:10px}
-.tabs{display:flex;gap:8px;margin:10px 0 14px}
-.tabs button{flex:1;padding:8px 4px;border-radius:16px;font-weight:700;background:var(--card);border:3px solid var(--line)}
-.tabs button.on{background:var(--c);border-color:var(--c);color:#fff}
-.det{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;align-items:center;background:var(--card);border:4px solid var(--lc);border-radius:22px;padding:12px 16px;margin-bottom:14px}
-.det .big{grid-row:span 3;font-size:6.5rem;line-height:1.1;font-weight:800;color:var(--lc);min-width:96px;text-align:center}
-.det .em{font-size:2.4rem;line-height:1}
-.det .w{font-size:2rem;font-weight:800;line-height:1.3}
-.det .t{color:var(--mut)}
-.say{justify-self:start;padding:4px 16px;border-radius:99px;background:var(--lc);color:#fff;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;direction:rtl}
-.grid button{background:var(--card);border:3px solid var(--lc);border-radius:18px;padding:2px 0 4px;text-align:center}
-.grid button.on{background:var(--lc);color:#fff}
-.grid .ar{display:block;font-size:2.4rem;font-weight:800;line-height:1.5;color:var(--lc)}
-.grid .on .ar{color:#fff}
-.grid small{display:block;direction:ltr;color:var(--mut);font-size:.8rem;line-height:1}
-.grid .on small{color:#fff}
-.pad{position:relative;width:100%;max-width:380px;aspect-ratio:1;margin:0 auto;background:var(--card);border:4px solid var(--lc);border-radius:24px;overflow:hidden}
-.pad .g{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15rem;font-weight:800;color:var(--lc);opacity:.2;line-height:1;pointer-events:none;user-select:none}
-.pad:before{content:"";position:absolute;left:8%;right:8%;top:68%;border-top:3px dashed var(--line)}
-.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.row{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:12px;flex-wrap:wrap}
-.btn{padding:6px 20px;border-radius:99px;background:var(--c);color:#fff;font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.btn.o{background:var(--card);color:var(--ink);border:3px solid var(--line);box-shadow:none}
-.hint{text-align:center;color:var(--mut);margin:4px 0 10px}
-.q{text-align:center;background:var(--card);border:4px solid var(--c);border-radius:24px;padding:14px}
-.q .em{font-size:5rem;line-height:1.1}
-.q .w{font-size:2rem;font-weight:800;line-height:1.3}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.opts button{font-size:3.4rem;font-weight:800;line-height:1.5;border-radius:20px;background:var(--card);border:4px solid var(--line);box-shadow:0 4px 0 var(--line)}
-.opts .ok{background:#2f9e4f;border-color:#2f9e4f;color:#fff}
-.opts .no{background:#e5484d;border-color:#e5484d;color:#fff}
-.bar{display:flex;justify-content:space-between;font-weight:700;color:var(--mut);margin-bottom:8px}
-.end{text-align:center;padding:20px 0}
-.end .em{font-size:4.5rem}
-.end h2{font-size:1.8rem;margin:4px 0}
-@media (min-width:560px){.grid{grid-template-columns:repeat(7,1fr)}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-.forms{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
-.forms div{background:var(--card);border:3px solid var(--lc);border-radius:16px;text-align:center;color:var(--lc)}
-.forms .ar{display:block;font-size:3rem;font-weight:800;line-height:1.5}
-.forms small,.syl small{display:block;direction:ltr;color:var(--mut);font-size:.8rem;line-height:1.2}
-.card{background:var(--card);border:4px solid var(--lc);border-radius:22px;padding:12px 14px;margin-bottom:12px;text-align:center}
-.card b{display:block;text-align:left;color:var(--mut);margin-bottom:6px}
-.card .em{font-size:3.6rem;line-height:1.1}.card .w{font-size:2.2rem;font-weight:800;line-height:1.4}.card .t{color:var(--mut)}
-.card .say{margin-top:6px;padding:4px 16px;border-radius:99px;background:var(--lc);color:#fff;font-weight:700}
-.syl{display:flex;gap:10px;justify-content:center;direction:rtl}
-.syl button,.circ button{background:var(--card);border:3px solid var(--line);border-radius:14px;padding:2px 14px}
-.syl .ar{font-size:3rem;font-weight:800;line-height:1.5;color:var(--lc)}
-.circ{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:rtl}
-.circ button{font-size:2.4rem;font-weight:800;line-height:1.5;padding:2px 0}
-.circ .ok,.card .opts .ok{background:#2f9e4f;border-color:#2f9e4f;color:#fff}
-.circ .no,.card .opts .no{background:#e5484d;border-color:#e5484d;color:#fff}
-.bl{color:var(--mut)}
-.lsn{display:block;width:100%;text-align:left;padding:10px 14px;margin-bottom:8px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-weight:700}
-.lsn b{color:var(--c)}
-.wg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wg button{background:var(--card);border:3px solid var(--lc);border-radius:18px;padding:8px 4px;text-align:center}
-.wg .em{display:block;font-size:2.4rem;line-height:1.1}
-.wg .w{display:block;font-size:1.9rem;font-weight:800;line-height:1.5;color:var(--lc)}
-.wg small,.wg .t{display:block;color:var(--mut)}
-.opts.sm button{font-size:2rem;line-height:1.7}
-.ph .opts.sm{grid-template-columns:1fr}.ph .opts.sm button{font-size:1.5rem;line-height:1.8;padding:6px 10px}.ph .wg{grid-template-columns:1fr}.ph .wg .w{font-size:1.6rem;line-height:1.7}.ph .q .w{font-size:1.4rem}
-
-body{background:radial-gradient(circle at 8% 0%,rgba(139,79,194,.16),transparent 38%),radial-gradient(circle at 95% 8%,rgba(242,140,30,.18),transparent 36%),radial-gradient(circle at 50% 100%,rgba(47,158,79,.14),transparent 40%),var(--bg);background-attachment:fixed}
-.hero{position:relative;overflow:hidden;border-radius:30px;padding:22px 14px 18px;margin:4px 0 14px;color:#fff;background:linear-gradient(135deg,#2f9e4f,#2f7fd8 55%,#8b4fc2);box-shadow:0 8px 0 rgba(0,0,0,.14),0 18px 30px rgba(47,127,216,.25)}
-.hero:before,.hero:after{content:"ا ب ت ث ج";position:absolute;font-family:Cairo,serif;font-weight:800;font-size:3.4rem;letter-spacing:.4em;opacity:.12;white-space:nowrap;direction:rtl;pointer-events:none}
-.hero:before{top:-14px;right:-30px;transform:rotate(-8deg)}.hero:after{content:"م ن ه و ي";bottom:-18px;left:-30px;transform:rotate(-8deg)}
-.hero .ar{color:#fff;position:relative;text-shadow:0 3px 0 rgba(0,0,0,.2)}
-.hero h1,.hero p{position:relative;color:#fff}.hero p{opacity:.95}
-.note{display:flex;gap:10px;align-items:center;border:0;border-radius:20px;background:var(--card);box-shadow:0 4px 0 var(--line);border-left:8px solid #f28c1e;font-size:.92rem}
-.note span{font-size:1.8rem}
-.levels{gap:14px}
-.lv{display:flex;flex-direction:column;align-items:center;overflow:hidden;border-radius:26px;padding:34px 10px 14px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 68%,#000));box-shadow:0 7px 0 rgba(0,0,0,.22),0 12px 20px rgba(0,0,0,.12);text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.lv:before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;right:-40px;bottom:-50px;background:rgba(255,255,255,.16)}
-.lv:active:not(:disabled){box-shadow:0 3px 0 rgba(0,0,0,.22)}
-.lv em{font-style:normal;position:absolute;top:8px;left:10px;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;font-size:1.6rem;text-shadow:none}
-.lv span{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
-.lv strong{font-size:1.08rem;margin:2px 0 6px}
-.lv small{background:rgba(0,0,0,.2);border-radius:99px;padding:1px 12px;font-weight:700}
-.tabs{flex-wrap:wrap}.tabs button{flex:1 1 auto;padding:8px 12px;box-shadow:0 3px 0 var(--line)}
-.tabs button.on{box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.back,.lang{box-shadow:0 3px 0 var(--line)}
-main>h1,#app>h1{color:var(--c)}
-.det.l1{grid-template-columns:auto 1fr;padding:14px 16px;box-shadow:0 5px 0 var(--lc)}
-.det.l1 .big{font-size:7.5rem;min-width:110px}
-.det.l1 .em{font-size:6.8rem;line-height:1.05;text-align:center;filter:drop-shadow(0 5px 6px rgba(0,0,0,.18))}
-.det.l1 .w{font-size:2.2rem}
-.q .em{font-size:6rem}
-.opts small{display:block;font-size:.9rem;line-height:1;font-weight:700;opacity:.7;padding-bottom:6px}
-.opts .ar small{font-family:"Baloo 2",sans-serif}
-.aq{display:block;margin:8px auto 0;padding:4px 18px;border-radius:99px;background:var(--c);color:#fff;font-size:1.4rem;font-weight:700;line-height:1.7;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.cnt{font-size:2.8rem;line-height:1.3;word-break:break-word;min-height:3.6rem}
-.mq{font-size:3.4rem;font-weight:800;line-height:1.3;color:var(--c)}
-@media (max-width:380px){.det.l1 .em{font-size:5rem}.det.l1 .big{font-size:6rem;min-width:88px}}
-
-/* Cadres illustrés agrandis pour les niveaux 1 et 2 */
-.det.l1,.det.l2{
-  grid-template-columns:minmax(118px,.78fr) minmax(0,1.22fr);
-  column-gap:clamp(14px,3vw,28px);
-  padding:16px clamp(16px,3vw,28px);
-  min-height:220px;
-}
-.det.l1 .big,.det.l2 .big{
-  grid-column:1;
-  grid-row:1 / span 3;
-  align-self:center;
-  min-width:0;
-  font-size:clamp(6.5rem,13vw,9rem);
-}
-.det.l1 .em,.det.l2 .em{
-  grid-column:2;
-  justify-self:center;
-  align-self:center;
-  font-size:clamp(5rem,10vw,7.5rem);
-  line-height:1.05;
-}
-.det.l1>div:nth-child(3),.det.l2>div:nth-child(3){
-  grid-column:2;
-  text-align:center;
-  width:100%;
-}
-.det.l1 .w,.det.l2 .w{font-size:clamp(2rem,4vw,2.7rem)}
-.det.l1 .t,.det.l2 .t{font-size:1.05rem}
-.det.l1 .say,.det.l2 .say{grid-column:2;justify-self:center;margin-top:4px}
-@media(max-width:480px){
-  .det.l1,.det.l2{grid-template-columns:minmax(76px,.65fr) minmax(0,1.35fr);gap:8px 12px;padding:12px;min-height:180px}
-  .det.l1 .big,.det.l2 .big{font-size:5.5rem}
-  .det.l1 .em,.det.l2 .em{font-size:4.5rem}
-  .det.l1 .w,.det.l2 .w{font-size:1.8rem}
-}
-
-
-
-/* === Nouvelle direction artistique : livre d'images pour enfants === */
-:root{
-  --bg:#fff8e9;--card:#fffefa;--ink:#35415c;--mut:#71809a;--line:#f0dfc5;
-  --c:#35a66a;
-}
-body{
-  background-color:#fff8e9;
-  background-image:
-    radial-gradient(circle at 8% 9%,rgba(255,194,87,.24) 0 7px,transparent 8px),
-    radial-gradient(circle at 92% 18%,rgba(105,190,224,.22) 0 9px,transparent 10px),
-    radial-gradient(circle at 12% 76%,rgba(235,139,170,.18) 0 8px,transparent 9px),
-    radial-gradient(circle at 88% 82%,rgba(117,190,137,.18) 0 7px,transparent 8px),
-    linear-gradient(180deg,#fff9ed 0%,#f2faff 52%,#fff7eb 100%);
-  background-attachment:fixed;
-}
-main{max-width:960px;padding:18px 18px 54px}
-.top{margin-bottom:12px}
-.back,.lang{border:2px solid #f1dfc4;background:#fffefa;box-shadow:0 4px 0 #ead9bd}
-.back{padding:7px 16px;color:#52617b}
-.lang button{padding:5px 16px}
-.hero{
-  min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;
-  border:5px solid rgba(255,255,255,.92);border-radius:34px;
-  background:linear-gradient(135deg,#43b978 0%,#45a9d9 52%,#9b79d8 100%);
-  box-shadow:0 8px 0 #d9e9dc,0 14px 28px rgba(77,112,139,.14);
-  padding:24px 18px 22px;margin:8px 0 18px;
-}
-.hero .ar{font-size:clamp(2.6rem,7vw,4.1rem);text-shadow:0 4px 0 rgba(38,88,91,.16)}
-.hero h1{font-size:clamp(2rem,5vw,2.8rem);margin:4px 0 0;text-shadow:0 3px 0 rgba(38,88,91,.12)}
-.hero p{font-size:1.08rem;font-weight:700}
-.note{max-width:780px;margin:16px auto 22px;padding:12px 18px;border:2px dashed #f2b34d;border-left:8px solid #f2b34d;background:#fffdf5;box-shadow:0 4px 0 #f4e6c8;border-radius:20px}
-.levels{gap:18px;max-width:850px;margin:0 auto}
-.lv{
-  min-height:178px;border:5px solid rgba(255,255,255,.94);border-radius:30px;
-  padding:40px 14px 17px;
-  background:linear-gradient(155deg,var(--c),color-mix(in srgb,var(--c) 78%,#fff));
-  box-shadow:0 7px 0 color-mix(in srgb,var(--c) 45%,#fff),0 12px 20px rgba(62,76,99,.12);
-  text-shadow:0 2px 0 rgba(40,50,70,.13);
-}
-.lv:before{width:145px;height:145px;right:-44px;bottom:-65px;background:rgba(255,255,255,.2)}
-.lv em{width:54px;height:54px;top:9px;left:12px;font-size:2rem;box-shadow:0 3px 0 rgba(0,0,0,.08)}
-.lv b{font-size:3.5rem}
-.lv strong{font-size:1.2rem}
-.lv small{font-size:.95rem;background:rgba(255,255,255,.22)}
-h1{letter-spacing:-.02em}
-main>h1,#app>h1{margin:10px 0 8px;font-size:clamp(1.8rem,4vw,2.35rem)}
-.tabs{gap:10px;margin:14px 0 18px}
-.tabs button{border:2px solid #f0dfc5;border-radius:18px;background:#fffefa;box-shadow:0 4px 0 #eadfcf;padding:10px 14px}
-.tabs button.on{background:var(--c);border-color:var(--c);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 60%,#fff)}
-.det,.card,.q,.wg button,.lsn,.grid button,.forms div{
-  background:#fffefa;border-color:color-mix(in srgb,var(--lc,var(--c)) 42%,#fff);
-  box-shadow:0 5px 0 #eee3d2,0 9px 18px rgba(75,86,107,.07);
-}
-.det{border-width:4px;border-radius:30px;padding:20px;min-height:260px}
-.det.l1,.det.l2{
-  grid-template-columns:minmax(150px,.85fr) minmax(0,1.15fr);
-  gap:12px 26px;padding:22px clamp(20px,4vw,42px);min-height:290px;
-  background:linear-gradient(145deg,#fffefa 0%,#fff8ed 100%);
-}
-.det.l1 .big,.det.l2 .big{font-size:clamp(7rem,15vw,10rem);text-shadow:0 5px 0 rgba(0,0,0,.04)}
-.det.l1 .em,.det.l2 .em{font-size:clamp(6rem,12vw,8rem);filter:drop-shadow(0 7px 5px rgba(68,77,95,.12))}
-.det.l1 .w,.det.l2 .w{font-size:clamp(2.2rem,4vw,3rem)}
-.det.l1 .t,.det.l2 .t{font-size:1.15rem;font-weight:700}
-.say{padding:8px 22px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.12);font-size:1rem}
-.grid{gap:12px}
-.grid button{border-width:3px;border-radius:22px;padding:7px 3px 8px;transition:transform .15s,box-shadow .15s}
-.grid button:active,.wg button:active,.lv:active{transform:translateY(3px)}
-.grid .ar{font-size:clamp(2.5rem,5vw,3.1rem)}
-.grid small{font-size:.88rem;font-weight:700}
-.pad{max-width:440px;border-radius:30px;background:#fffefa;box-shadow:0 6px 0 #eee3d2}
-.btn{padding:9px 23px;box-shadow:0 5px 0 color-mix(in srgb,var(--c) 55%,#6b6b6b)}
-.btn.o{background:#fffefa;border:2px solid #eee0cb;box-shadow:0 4px 0 #eadfcf}
-.q{border-radius:28px;padding:20px;border-width:4px}
-.q .em{font-size:clamp(5rem,12vw,7rem);filter:drop-shadow(0 5px 4px rgba(0,0,0,.1))}
-.opts{gap:14px}
-.opts button{background:#fffefa;border:3px solid #eee0cb;border-radius:24px;box-shadow:0 5px 0 #eadfcf}
-.card{border-radius:26px;padding:18px;margin-bottom:16px}
-.card .em{font-size:4.2rem}
-.card .w{font-size:2.4rem}
-.lsn{border-radius:20px;padding:14px 18px;margin-bottom:11px;border-width:2px;text-align:left;box-shadow:0 4px 0 #eee3d2}
-.wg{gap:14px}
-.wg button{border-width:3px;border-radius:24px;padding:14px 10px;box-shadow:0 5px 0 #eee3d2}
-.wg .em{font-size:clamp(3rem,7vw,4.5rem);line-height:1.2;margin-bottom:5px}
-.wg .w{font-size:2.2rem}
-.wg small,.wg .t{font-size:1rem;font-weight:700}
-.hint{font-size:1.05rem;font-weight:700;margin:8px 0 14px}
-.bar{background:#fffefa;border:2px solid #f0e4d1;border-radius:99px;padding:8px 14px}
-.end{background:#fffefa;border:3px dashed #efc56c;border-radius:28px;padding:28px 18px;margin-top:14px}
-@media(max-width:560px){
-  main{padding:12px 12px 40px}
-  .hero{min-height:165px;border-radius:26px;padding:18px 12px}
-  .levels{gap:12px}
-  .lv{min-height:160px;padding:38px 8px 14px;border-radius:24px}
-  .lv em{width:44px;height:44px;font-size:1.6rem}
-  .det.l1,.det.l2{grid-template-columns:minmax(92px,.72fr) minmax(0,1.28fr);gap:9px 12px;padding:14px;min-height:220px}
-  .det.l1 .big,.det.l2 .big{font-size:5.8rem}
-  .det.l1 .em,.det.l2 .em{font-size:4.8rem}
-  .det.l1 .w,.det.l2 .w{font-size:1.8rem}
-  .det.l1 .t,.det.l2 .t{font-size:.95rem}
-  .grid{grid-template-columns:repeat(4,1fr);gap:8px}
-  .tabs button{padding:8px 10px}
-}
-@media(min-width:700px){
-  .wg{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-
+:root{--navy:#17324d;--blue:#245b83;--gold:#d79b32;--bg:#f3f6f9;--line:#d5dee7;--text:#1d2a35;--muted:#657687;--white:#fff;--green:#24734d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:var(--text)}
+header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:22px 26px}
+header h1{margin:0 0 6px;font-size:23px}header p{margin:0;color:#dbe7f0;font-size:13px}
+.app{max-width:1400px;margin:22px auto;padding:0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button,.action{border:0;border-radius:7px;padding:11px 16px;font-weight:700;cursor:pointer}
+.tabs button{background:#e2eaf1;color:var(--navy)}.tabs button.active{background:var(--navy);color:white}
+.panel{display:none;background:white;border:1px solid var(--line);border-radius:12px;padding:20px;box-shadow:0 3px 12px #18324d0b}.panel.active{display:block}
+h2{font-size:19px;color:var(--navy);margin:0 0 16px}h3{font-size:15px;color:var(--blue);margin:20px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(160px,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}.field.wide{grid-column:span 2}.field label{font-size:12px;color:var(--muted);font-weight:700}
+input,textarea,select{width:100%;border:1px solid #cbd6df;border-radius:6px;padding:9px 10px;font:14px Arial;background:#fff;color:var(--text)}
+textarea{min-height:62px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #c6d9e8;border-color:var(--blue)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.action{background:var(--blue);color:#fff}.action.secondary{background:#e8eef3;color:var(--navy)}.action.gold{background:var(--gold);color:#182532}.action.danger{background:#a83c3c}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:1050px;font-size:12px}th{background:#eaf0f5;color:var(--navy);font-weight:700}th,td{border:1px solid var(--line);padding:6px;text-align:center}td input{min-width:75px;padding:7px 5px;text-align:right;border-radius:4px}td input.txt{text-align:left;min-width:180px}td .small{min-width:52px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.totals{max-width:480px;margin:16px 0 0 auto;border:1px solid var(--line);border-radius:8px;overflow:hidden}.totals div{display:flex;justify-content:space-between;padding:9px 12px;border-bottom:1px solid var(--line)}.totals div:last-child{border:0;background:#edf3f7;font-weight:700;color:var(--navy)}
+.note{background:#fff8e8;border-left:4px solid var(--gold);padding:10px 12px;border-radius:5px;color:#604b24;font-size:12px;margin:14px 0}
+.sheet-title{text-align:center;font-weight:700;text-decoration:underline;margin:10px 0 18px;font-size:17px}
+.cert-table{width:100%;min-width:700px;border-collapse:collapse}.cert-table td{padding:8px;text-align:left}.cert-table td:nth-child(2){text-align:right;width:170px}.cert-table input{max-width:160px;text-align:right}.cert-table .section td{background:#eaf0f5;font-weight:bold;color:var(--navy)}
+.signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:35px;text-align:center}.signatures div{border-top:1px solid #444;padding-top:8px;font-weight:700;font-size:12px;min-height:55px}
+.footerline{display:flex;justify-content:space-between;gap:15px;margin-top:18px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(130px,1fr))}}@media(max-width:520px){.grid{grid-template-columns:1fr}.field.wide{grid-column:span 1}.app{padding:0 8px}.panel{padding:12px}}
+@media print{body{background:white}.no-print,header,.tabs{display:none!important}.app{margin:0;padding:0;max-width:none}.panel{display:none!important;border:0;box-shadow:none;padding:0}.panel.printing{display:block!important}.panel h2{display:none}.table-wrap{overflow:visible;border:0}table{min-width:0;font-size:9px}th,td{padding:4px}.grid input,.cert-table input{border:0;padding:2px}.note{display:none}.signatures{margin-top:45px}.print-head{display:block!important}}
+.print-head{display:none;text-align:center;font-weight:bold;margin-bottom:12px}
 </style>
 </head>
 <body>
-<main id="app"></main>
+<header>
+  <h1>Gestion des situations de travaux</h1>
+  <p>Version de démarrage — Décompte et certificat de paiement</p>
+</header>
+<div class="app">
+  <div class="tabs no-print">
+    <button class="active" data-tab="project">Renseignements du projet</button>
+    <button data-tab="decompte">Décompte</button>
+    <button data-tab="certificat">Certificat de paiement</button>
+  </div>
+
+  <section id="project" class="panel active">
+    <h2>Renseignements communs du projet</h2>
+    <p class="note">Les informations saisies ici sont reprises automatiquement dans le décompte et le certificat de paiement. Les données restent enregistrées dans ce navigateur sur cet ordinateur.</p>
+    <div class="grid">
+      <div class="field wide"><label>Entreprise / raison sociale</label><input id="entreprise" value="Entreprise BOUGHENBOUZ ABDELHAFID"></div>
+      <div class="field wide"><label>Adresse</label><input id="adresse" value="LOTISSEMENT MMASSINISSA N° 362 EL-KHROUB"></div>
+      <div class="field"><label>N° du contrat</label><input id="contrat"></div>
+      <div class="field wide"><label>Objet du contrat</label><input id="objet" value="Réalisation mosquée Malek Ben Nabi, cité El Hayet, Massinissa, El Khroub"></div>
+      <div class="field"><label>Montant du contrat TTC (DA)</label><input id="montantContrat" type="number" step="0.01" value="16172858.40"></div>
+      <div class="field"><label>N° compte bancaire</label><input id="compte"></div>
+      <div class="field"><label>MF</label><input id="mf" value="797521289006212"></div>
+      <div class="field"><label>NIS</label><input id="nis"></div>
+      <div class="field"><label>N° RC</label><input id="rc" value="25/000383316 A 15"></div>
+      <div class="field"><label>N° article</label><input id="article"></div>
+      <div class="field"><label>Lieu</label><input id="lieu" value="El Khroub"></div>
+      <div class="field"><label>Date de situation</label><input id="dateSituation" type="date"></div>
+      <div class="field"><label>N° de situation / décompte</label><input id="numero" value="01"></div>
+    </div>
+    <div class="toolbar no-print"><button class="action" onclick="saveAll()">Enregistrer</button><button class="action secondary" onclick="resetAll()">Effacer les données enregistrées</button></div>
+    <p class="note">Cette première version reprend les deux modèles reçus. Les quatre autres feuilles seront ajoutées lorsque tu me transmettras leurs modèles.</p>
+  </section>
+
+  <section id="decompte" class="panel">
+    <div class="print-head">DÉCOMPTE DE TRAVAUX</div>
+    <h2>Décompte</h2>
+    <div class="grid">
+      <div class="field wide"><label>Entreprise</label><input data-project="entreprise" readonly></div>
+      <div class="field wide"><label>Objet du contrat</label><input data-project="objet" readonly></div>
+      <div class="field"><label>N° du décompte</label><input id="dNumero" value="01"></div>
+      <div class="field"><label>Arrêté au</label><input id="dDate" type="date"></div>
+      <div class="field"><label>Rabais (%)</label><input id="rabais" type="number" step="0.01" value="15"></div>
+      <div class="field"><label>TVA (%)</label><input id="tvaD" type="number" step="0.01" value="17"></div>
+    </div>
+    <h3>Détail des travaux</h3>
+    <div class="table-wrap">
+      <table id="decompteTable">
+        <thead><tr><th>N°</th><th>Désignation</th><th>U</th><th>Qté conv.</th><th>Qté préc.</th><th>Qté mois</th><th>Qté cumulée</th><th>Prix unitaire (DA)</th><th>Montant mois (DA)</th><th>Montant cumulé (DA)</th><th class="no-print">Action</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <div class="toolbar no-print"><button class="action" onclick="addRow()">+ Ajouter une ligne</button><button class="action secondary" onclick="addExample()">Charger les lignes du modèle reçu</button><button class="action gold" onclick="printPanel('decompte')">Imprimer le décompte</button></div>
+    <div class="totals">
+      <div><span>Total HT — mois</span><strong id="htMois">0,00</strong></div>
+      <div><span>Total HT — cumulé</span><strong id="htCum">0,00</strong></div>
+      <div><span>Rabais — mois</span><strong id="rabMois">0,00</strong></div>
+      <div><span>Rabais — cumulé</span><strong id="rabCum">0,00</strong></div>
+      <div><span>Total après rabais — mois</span><strong id="netMois">0,00</strong></div>
+      <div><span>TVA — mois</span><strong id="tvaMois">0,00</strong></div>
+      <div><span>Total TTC — mois</span><strong id="ttcMois">0,00</strong></div>
+      <div><span>Total TTC — cumulé</span><strong id="ttcCum">0,00</strong></div>
+    </div>
+    <div class="field" style="margin-top:16px"><label>Arrêté le présent décompte à la somme de (en lettres — à compléter)</label><textarea id="decompteLettres" placeholder="Montant en toutes lettres..."></textarea></div>
+    <p class="note">Les montants sont calculés à partir des quantités × prix unitaires. Le taux de rabais et la TVA sont modifiables. Vérifie leur application avec ton marché avant validation : le modèle reçu ne précise pas complètement la base de calcul de chaque total.</p>
+  </section>
+
+  <section id="certificat" class="panel">
+    <div class="print-head">SITUATION DES RÉCUPÉRATIONS ET RETENUE DE GARANTIE</div>
+    <h2>Certificat de paiement</h2>
+    <div class="grid">
+      <div class="field wide"><label>Entreprise / raison sociale & adresse</label><input data-project="entreprise" readonly></div>
+      <div class="field wide"><label>Adresse</label><input data-project="adresse" readonly></div>
+      <div class="field"><label>Contrat N°</label><input data-project="contrat" readonly></div>
+      <div class="field wide"><label>Objet du contrat</label><input data-project="objet" readonly></div>
+      <div class="field"><label>Montant du contrat TTC (DA)</label><input data-project="montantContrat" readonly></div>
+      <div class="field"><label>N° compte bancaire</label><input data-project="compte" readonly></div>
+      <div class="field"><label>MF</label><input data-project="mf" readonly></div>
+      <div class="field"><label>NIS</label><input data-project="nis" readonly></div>
+      <div class="field"><label>N° RC</label><input data-project="rc" readonly></div>
+      <div class="field"><label>N° article</label><input data-project="article" readonly></div>
+      <div class="field"><label>Situation arrêtée au</label><input id="cDate" type="date"></div>
+    </div>
+    <div class="sheet-title">SITUATION DES RÉCUPÉRATIONS ET RETENUE DE GARANTIE</div>
+    <div class="table-wrap">
+      <table class="cert-table">
+        <tbody>
+          <tr class="section"><td>Désignation</td><td>Montant DA</td></tr>
+          <tr><td>Montant des travaux cumulés (1)</td><td id="cTravaux">0,00</td></tr>
+          <tr><td>Avances forfaitaires totales</td><td><input id="avancesTotales" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Avance sur approvisionnements</td><td><input id="approTotal" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Autres</td><td><input id="autres1" type="number" value="0" step=".01"></td></tr>
+          <tr class="section"><td>TOTAL (01)</td><td id="total1">0,00</td></tr>
+          <tr><td>Montant travaux réalisés précédemment</td><td><input id="precedent" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Avances forfaitaires reçues</td><td><input id="avancesRecues" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Autres / rabais (DA)</td><td><input id="autres2" type="number" value="0" step=".01"></td></tr>
+          <tr class="section"><td>TOTAL (02)</td><td id="total2">0,00</td></tr>
+          <tr class="section"><td>Montant de la situation (3) = (1) − (2)</td><td id="total3">0,00</td></tr>
+          <tr><td>Remboursement à effectuer</td><td><input id="remboursement" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Avance forfaitaire à récupérer</td><td><input id="recupAvance" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Avance sur approvisionnements à récupérer</td><td><input id="recupAppro" type="number" value="0" step=".01"></td></tr>
+          <tr><td>Autres</td><td><input id="autres3" type="number" value="0" step=".01"></td></tr>
+          <tr class="section"><td>TOTAL (04)</td><td id="total4">0,00</td></tr>
+          <tr class="section"><td>Montant de la situation (5) = (3) − (4)</td><td id="total5">0,00</td></tr>
+          <tr><td>Retenue de garantie (%)</td><td><input id="retenuePct" type="number" value="5" step=".01"></td></tr>
+          <tr class="section"><td>Montant net à payer à E.T.P (7) = (5) − (6)</td><td id="total7">0,00</td></tr>
+          <tr><td>Montant TVA (%)</td><td><input id="tvaPct" type="number" value="17" step=".01"></td></tr>
+          <tr class="section"><td>Montant net à payer à E.T.P (9) = (7) + (8)</td><td id="total9">0,00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">Le montant des travaux cumulés est repris du total cumulé du décompte après rabais. Les autres montants restent modifiables. Les calculs suivent les numéros et formules visibles sur ton modèle.</div>
+    <div class="field"><label>Montant net à payer de la présente situation en TTC, en toutes lettres</label><textarea id="certLettres" placeholder="Montant en toutes lettres..."></textarea></div>
+    <div class="grid" style="margin-top:15px"><div class="field"><label>Lieu</label><input data-project="lieu" readonly></div><div class="field"><label>Date</label><input id="certDate" type="date"></div></div>
+    <div class="signatures"><div>L'ENTREPRENEUR</div><div>LE MAÎTRE DE L'OUVRAGE</div><div>LE MAÎTRE D'ŒUVRE</div></div>
+    <div class="toolbar no-print"><button class="action gold" onclick="printPanel('certificat')">Imprimer le certificat</button></div>
+  </section>
+  <div class="footerline no-print"><span>Version 1 — données conservées localement dans ce navigateur.</span><span>Conseil : fais régulièrement une impression ou une sauvegarde de tes dossiers.</span></div>
+</div>
 <script>
-var L=[["ا","Alif","🐰","أَرْنَب","lapin","rabbit"],["ب","Bā’","🦆","بَطَّة","canard","duck"],["ت","Tā’","🍎","تُفَّاحَة","pomme","apple"],["ث","Thā’","🦊","ثَعْلَب","renard","fox"],["ج","Jīm","🐫","جَمَل","chameau","camel"],["ح","Ḥā’","🐴","حِصَان","cheval","horse"],["خ","Khā’","🐑","خَرُوف","mouton","sheep"],["د","Dāl","🐻","دُبّ","ours","bear"],["ذ","Dhāl","🌽","ذُرَة","maïs","corn"],["ر","Rā’","🪶","رِيشَة","plume","feather"],["ز","Zāy","🦒","زَرَافَة","girafe","giraffe"],["س","Sīn","🐟","سَمَكَة","poisson","fish"],["ش","Shīn","🌳","شَجَرَة","arbre","tree"],["ص","Ṣād","🚀","صَارُوخ","fusée","rocket"],["ض","Ḍād","🐸","ضِفْدَع","grenouille","frog"],["ط","Ṭā’","✈️","طَائِرَة","avion","airplane"],["ظ","Ẓā’","✉️","ظَرْف","enveloppe","envelope"],["ع","ʿAyn","👁️","عَيْن","œil","eye"],["غ","Ghayn","☁️","غَيْمَة","nuage","cloud"],["ف","Fā’","🐘","فِيل","éléphant","elephant"],["ق","Qāf","🐒","قِرْد","singe","monkey"],["ك","Kāf","🐶","كَلْب","chien","dog"],["ل","Lām","🍋","لَيْمُونَة","citron","lemon"],["م","Mīm","🍌","مَوْزَة","banane","banana"],["ن","Nūn","🐯","نَمِر","tigre","tiger"],["ه","Hā’","📞","هَاتِف","téléphone","phone"],["و","Wāw","🌹","وَرْدَة","rose","rose"],["ي","Yā’","✋","يَد","main","hand"]];
-var COL=["#2f9e4f","#2f7fd8","#f28c1e","#8b4fc2","#e0457b","#14a3a0"],AGE=["2–3","3–4","4–5","5–6","6–7","7–8"],LC=["#8b4fc2","#16a34a","#ea8a0c","#0d9488"];
-var TH={fr:["Alphabet","Leçons","Lecture","Les mots","Les phrases","Dialogues"],en:["Alphabet","Lessons","Reading","Words","Sentences","Dialogues"]},IC=["🐰","✏️","📖","🏠","💬","🗣️"];
-var S={fr:{m:"Calcul",mc:"Combien y en a-t-il ?",mq:"Quel est le résultat ?",ma:"Quel nombre vient juste après ?",mv:"Quel nombre vient juste avant ?",mb:"Quel est le plus grand nombre ?",ms:"Quel nombre manque ?",mo:"Combien y en a-t-il en tout ?",md:"Quel est le double de ce nombre ?",mh:"Quelle est la moitié de ce nombre ?",sub:"Ton cadeau pour apprendre l’arabe en jouant",note:"Chers parents : choisissez le niveau du livre de votre enfant. Aucun compte, aucune publicité.",lvl:"Niveau",yrs:"ans",soon:"Bientôt",home:"Accueil",a:"Alphabet",t:"Tracer",g:"Jeu",v:"Mots",tap:"Touche une lettre pour l’entendre",say:"🔊 Écouter",tr:"Trace la lettre avec ton doigt",clr:"Effacer",nx:"Lettre suivante",pv:"Lettre précédente",q:"Par quelle lettre commence ce mot ?",sc:"Score",bravo:"Bravo !",again:"Rejouer",of:"sur",lessons:"Leçons",pickl:"Choisis une leçon",q2:"Quel est ce mot en arabe ?",q3:"Quelle est cette phrase en arabe ?",pick:"Choisis une lettre : une leçon par lettre",so:"Observe",st:"Trace",sp:"Entraîne-toi",sr:"Lis",f0:"Isolée",f1:"Initiale",f2:"Médiane",f3:"Finale",nj:"Cette lettre ne se lie pas à la lettre suivante.",e1:"Lis chaque syllabe",e2:"Trouve la lettre (3 fois)",e3:"Quelle est la lettre manquante au début du mot ?"},
-en:{m:"Maths",mc:"How many are there?",mq:"What is the answer?",ma:"Which number comes right after?",mv:"Which number comes right before?",mb:"Which number is bigger?",ms:"Which number is missing?",mo:"How many are there in total?",md:"What is double this number?",mh:"What is half of this number?",sub:"Your gift to learn Arabic while playing",note:"Dear parents: pick your child’s book level. No account, no ads.",lvl:"Level",yrs:"years",soon:"Soon",home:"Home",a:"Alphabet",t:"Trace",g:"Game",v:"Words",tap:"Tap a letter to hear it",say:"🔊 Listen",tr:"Trace the letter with your finger",clr:"Clear",nx:"Next letter",pv:"Previous letter",q:"Which letter does this word start with?",sc:"Score",bravo:"Well done!",again:"Play again",of:"out of",lessons:"Lessons",pickl:"Pick a lesson",q2:"Which Arabic word is this?",q3:"Which Arabic sentence is this?",pick:"Pick a letter: one lesson per letter",so:"Look",st:"Trace",sp:"Practice",sr:"Read",f0:"Isolated",f1:"Initial",f2:"Medial",f3:"Final",nj:"This letter does not join the next one.",e1:"Read each syllable",e2:"Find the letter (3 times)",e3:"Which letter is missing at the start of the word?"}};
-var lang=/^fr/i.test(navigator.language||"")?"fr":"en",view="home",tab="a",sel=0,tsel=0,Q=null,app=document.getElementById("app");
-function t(k){return S[lang][k]}
-var WL={3:[
-["Le « a » long : Alif","The long “a”: Alif",["جَار|djâr|un voisin|a neighbour|🏘️","نَار|nâr|le feu|fire|🔥","دَار|dâr|une maison|a house|🏠","بَاب|bâb|une porte|a door|🚪"]],
-["Le « ou » long : Waw","The long “oo”: Waw",["صُورَة|soûra|une image|a picture|🖼️","فُول|foûl|des fèves|broad beans|🫘","كُوب|koûb|un verre|a glass|🥛","نُور|noûr|la lumière|light|💡"]],
-["Le « i » long : Ya","The long “ee”: Ya",["لِيمُون|lîmoûn|un citron|a lemon|🍋","تِين|tîn|une figue|a fig|","دِيك|dîk|un coq|a rooster|🐓","فِيل|fîl|un éléphant|an elephant|🐘"]],
-["Court ou long ?","Short or long?",["سَاعَة|sâ'a|une montre|a watch|⌚","كِتَاب|kitâb|un livre|a book|📖","جَمَال|djamâl|la beauté|beauty|✨","جَمَل|djamal|un chameau|a camel|🐫"]],
-["Le soukoun","The sukoon",["شَمْس|chams|le soleil|the sun|☀️","بَحْر|bahr|la mer|the sea|🌊","قَلْب|qalb|un cœur|a heart|❤️","كَلْب|kalb|un chien|a dog|🐶"]],
-["Le soukoun dans le mot","The sukoon inside a word",["مَلْعَب|mal'ab|une cour|a playground|🏟️","مَطْبَخ|matbakh|une cuisine|a kitchen|🍳","مَكْتَب|maktab|un bureau|an office|🖥️","مَدْرَسَة|madrasa|une école|a school|🏫"]],
-["Les sons « aw » et « ay »","The sounds “aw” and “ay”",["عَيْن|'ayn|un œil|an eye|👁️","لَيْل|layl|la nuit|night|🌙","يَوْم|yawm|un jour|a day|📅","بَيْت|bayt|une maison|a house|🏠"]],
-["La chadda","The shadda",["دُبّ|dobb|un ours|a bear|🐻","جَدَّة|djadda|une grand-mère|a grandmother|👵","قِطَّة|qitta|une chatte|a cat|🐱","كُرَّة|kourra|un ballon|a ball|⚽"]],
-["La chadda avec les voyelles","The shadda with vowels",["سَيَّارَة|sayyâra|une voiture|a car|🚗","مُعَلِّم|mou'allim|un professeur|a teacher|👨‍🏫","سِنّ|sinn|une dent|a tooth|🦷","عَمّ|'amm|un oncle|an uncle|👨"]],
-["Le tanwin « an »","Tanwin “an”",["أَهْلًا|ahlan|bienvenue|welcome|👋","مَرْحَبًا|marhaban|bonjour|hello|🙋","عَفْوًا|'afwan|de rien|you’re welcome|🤝","شُكْرًا|choukran|merci|thank you|🙏"]],
-["Le tanwin « oun » et « in »","Tanwin “un” and “in”",["وَلَدٌ|waladoun|un garçon|a boy|👦","بَابٌ|bâboun|une porte|a door|🚪","قَلَمٌ|qalamoun|un stylo|a pen|✏️","كِتَابٌ|kitâboun|un livre|a book|📖"]],
-["Le ta marbuta","Ta marbuta",["وَرْدَة|warda|une rose|a rose|🌹","شَجَرَة|chadjara|un arbre|a tree|🌳","سَيَّارَة|sayyâra|une voiture|a car|🚗","مَدْرَسَة|madrasa|une école|a school|🏫"]],
-["La hamza","The hamza",["مَاء|mâ'|de l’eau|water|💧","رَأْس|ra's|une tête|a head|🙂","إِبْرَة|ibra|une aiguille|a needle|🪡","أَب|ab|un père|a father|👨"]],
-["Lire les mots longs","Reading long words",["مِسْطَرَة|mistara|une règle|a ruler|📏","حَدِيقَة|hadîqa|un jardin|a garden|🌷","حَاسُوب|hâsoûb|un ordinateur|a computer|💻","بُرْتُقَال|bourtouqâl|une orange|an orange|🍊"]]],
-4:[
-["Les mots polis","Polite words",["مَرْحَبًا|marhaban|bonjour|hello|🙋","أَهْلًا|ahlan|bienvenue|welcome|👋","شُكْرًا|choukran|merci|thank you|🙏","عَفْوًا|'afwan|de rien|you’re welcome|🤝","نَعَمْ|na'am|oui|yes|✅","لَا|lâ|non|no|❌","صَبَاحًا|sabâhan|le matin|the morning|🌅","مَسَاءً|masâ'an|le soir|the evening|🌆"]],
-["La famille","The family",["أَب|ab|un père|a father|👨","أُمّ|oumm|une mère|a mother|👩","أَخ|akh|un frère|a brother|👦","أُخْت|oukht|une sœur|a sister|👧","جَدّ|djadd|un grand-père|a grandfather|👴","جَدَّة|djadda|une grand-mère|a grandmother|👵","اِبْن|ibn|un fils|a son|🧒","بِنْت|bint|une fille|a daughter|👧"]],
-["La maison","The house",["بَيْت|bayt|une maison|a house|🏠","بَاب|bâb|une porte|a door|🚪","نَافِذَة|nâfidha|une fenêtre|a window|🪟","غُرْفَة|ghourfa|une chambre|a room|🛏️","مَطْبَخ|matbakh|une cuisine|a kitchen|🍳","سَرِير|sarîr|un lit|a bed|🛌","كُرْسِيّ|koursiyy|une chaise|a chair|🪑","طَاوِلَة|tâwila|une table|a table|🍽️"]],
-["Le corps","The body",["رَأْس|ra's|une tête|a head|🙂","عَيْن|'ayn|un œil|an eye|👁️","أُذُن|oudhoun|une oreille|an ear|👂","أَنْف|anf|un nez|a nose|👃","فَم|fam|une bouche|a mouth|👄","يَد|yad|une main|a hand|✋","رِجْل|rijl|un pied|a foot|🦶","سِنّ|sinn|une dent|a tooth|🦷"]],
-["La nourriture","Food",["خُبْز|khoubz|du pain|bread|🍞","مَاء|mâ'|de l’eau|water|💧","حَلِيب|halîb|du lait|milk|🥛","جُبْن|joubn|du fromage|cheese|🧀","بَيْضَة|bayda|un œuf|an egg|🥚","تُفَّاحَة|touffâha|une pomme|an apple|🍎","مَوْزَة|mawza|une banane|a banana|🍌","لَحْم|lahm|de la viande|meat|🥩"]],
-["Les animaux","Animals",["قِطَّة|qitta|une chatte|a cat|🐱","كَلْب|kalb|un chien|a dog|🐶","حِصَان|hisân|un cheval|a horse|🐴","بَقَرَة|baqara|une vache|a cow|🐄","أَسَد|asad|un lion|a lion|🦁","أَرْنَب|arnab|un lapin|a rabbit|🐰","سَمَكَة|samaka|un poisson|a fish|🐟","عُصْفُور|'oussfoûr|un oiseau|a bird|🐦"]],
-["Les couleurs","Colours",["أَحْمَر|ahmar|rouge|red|🔴","أَزْرَق|azraq|bleu|blue|🔵","أَخْضَر|akhdar|vert|green|🟢","أَصْفَر|asfar|jaune|yellow|🟡","أَبْيَض|abyad|blanc|white|⚪","أَسْوَد|aswad|noir|black|⚫","بُرْتُقَالِيّ|bourtouqâliyy|orange|orange|🟠","وَرْدِيّ|wardiyy|rose|pink|🌸"]],
-["Les nombres de 1 à 10","Numbers 1 to 10",["وَاحِد|wâhid|un|one|1️⃣","اِثْنَان|ithnân|deux|two|2️⃣","ثَلَاثَة|thalâtha|trois|three|3️⃣","أَرْبَعَة|arba'a|quatre|four|4️⃣","خَمْسَة|khamsa|cinq|five|5️⃣","سِتَّة|sitta|six|six|6️⃣","سَبْعَة|sab'a|sept|seven|7️⃣","ثَمَانِيَة|thamâniya|huit|eight|8️⃣","تِسْعَة|tis'a|neuf|nine|9️⃣","عَشَرَة|'achara|dix|ten|🔟"]],
-["Les vêtements","Clothes",["قَمِيص|qamîs|une chemise|a shirt|👕","بَنْطَلُون|bantaloûn|un pantalon|trousers|👖","فُسْتَان|fostân|une robe|a dress|👗","مِعْطَف|mi'taf|un manteau|a coat|🧥","حِذَاء|hidhâ'|une chaussure|a shoe|👟","جَوْرَب|djawrab|une chaussette|a sock|🧦","قُبَّعَة|qoubba'a|un chapeau|a hat|👒","حَقِيبَة|haqîba|un sac|a bag|🎒"]],
-["L’école","School",["كِتَاب|kitâb|un livre|a book|📖","كُرَّاسَة|kourrâsa|un cahier|a notebook|📓","قَلَم|qalam|un stylo|a pen|🖊️","مِسْطَرَة|mistara|une règle|a ruler|📏","سَبُّورَة|sabboûra|un tableau|a board|🧑‍🏫","مِمْحَاة|mimhâh|une gomme|an eraser|🧽","مُعَلِّم|mou'allim|un maître|a teacher|👨‍🏫","تِلْمِيذ|tilmîdh|un élève|a pupil|🧑‍🎓"]],
-["La nature","Nature",["شَمْس|shams|le soleil|the sun|☀️","قَمَر|qamar|la lune|the moon|🌙","نَجْمَة|najma|une étoile|a star|⭐","سَمَاء|samâ'|le ciel|the sky|☁️","بَحْر|bahr|la mer|the sea|🌊","شَجَرَة|shadjara|un arbre|a tree|🌳","زَهْرَة|zahra|une fleur|a flower|🌸","جَبَل|djabal|une montagne|a mountain|⛰️"]],
-["La ville et les transports","The city and transport",["سَيَّارَة|sayyâra|une voiture|a car|🚗","حَافِلَة|hâfila|un bus|a bus|🚌","قِطَار|qitâr|un train|a train|🚆","طَائِرَة|tâ'ira|un avion|a plane|✈️","دَرَّاجَة|darrâdja|un vélo|a bicycle|🚲","شَارِع|shâri'|une rue|a street|🛣️","سُوق|soûq|un marché|a market|🛒","مَسْجِد|masdjid|une mosquée|a mosque|🕌"]],
-["Les actions de la journée","Daily actions",["آكُل|âkoul|je mange|I eat|🍽️","أَشْرَب|ashrab|je bois|I drink|🥤","أَلْعَب|al'ab|je joue|I play|🧸","أَكْتُب|aktoub|j’écris|I write|✍️","أَقْرَأ|aqra'|je lis|I read|📖","أَنَام|anâm|je dors|I sleep|😴","أَذْهَب|adhhab|je vais|I go|🚶","أَرْسُم|arsoum|je dessine|I draw|🎨"]]]};
-WL[5]=[
-["Je me présente","I introduce myself",["أَنَا وَلَد.|ana walad|Je suis un garçon.||👦","أَنَا بِنْت.|ana bint|Je suis une fille.||👧","اِسْمِي أَحْمَد.|ismî Ahmad|Je m’appelle Ahmed.||🙋","عُمْرِي سِتّ سَنَوَات.|‘oumrî sitt sanawât|J’ai six ans.||6️⃣"]],
-["Ma famille","My family",["هَذَا أَبِي.|hâdhâ abî|Voici mon père.||👨","هَذِهِ أُمِّي.|hâdhihi oummî|Voici ma mère.||👩","هَذَا أَخِي.|hâdhâ akhî|Voici mon frère.||👦","هَذِهِ جَدَّتِي.|hâdhihi djaddatî|Voici ma grand-mère.||👵"]],
-["Il et elle","He and she",["هُوَ مُعَلِّم.|houwa mou‘allim|Il est maître.||👨‍🏫","هِيَ مُعَلِّمَة.|hiya mou‘allima|Elle est maîtresse.||👩‍🏫","هُوَ طَبِيب.|houwa tabîb|Il est médecin.||👨‍⚕️","هِيَ صَغِيرَة.|hiya saghîra|Elle est petite.||🧒"]],
-["Les adjectifs","Adjectives",["الْبَيْت كَبِير.|al-bayt kabîr|La maison est grande.||🏠","الْكِتَاب صَغِير.|al-kitâb saghîr|Le livre est petit.||📖","الْبَحْر أَزْرَق.|al-bahr azraq|La mer est bleue.||🌊","الْخُبْز سَاخِن.|al-khoubz sâkhin|Le pain est chaud.||🍞"]],
-["J’ai…","I have…",["عِنْدِي كِتَاب.|‘indî kitâb|J’ai un livre.||📖","عِنْدِي قِطَّة.|‘indî qitta|J’ai une chatte.||🐱","عِنْدِي كَلْب.|‘indî kalb|J’ai un chien.||🐶","عِنْدِي دَرَّاجَة.|‘indî darrâdja|J’ai un vélo.||🚲"]],
-["J’aime…","I like…",["أُحِبّ أُمِّي.|ouhibb oummî|J’aime ma mère.||❤️","أُحِبّ الْمَدْرَسَة.|ouhibb al-madrasa|J’aime l’école.||🏫","أُحِبّ التُّفَّاحَة.|ouhibb at-touffâha|J’aime la pomme.||🍎","أُحِبّ الْعَرَبِيَّة.|ouhibb al-‘arabiyya|J’aime l’arabe.||🌙"]],
-["Tu es…","You are…",["أَنْتَ وَلَد.|anta walad|Tu es un garçon.||👦","أَنْتِ بِنْت.|anti bint|Tu es une fille.||👧","أَنْتَ سَعِيد.|anta sa‘îd|Tu es content.||😊","مَا اسْمُكَ؟|mâ ismouka|Comment t’appelles-tu ? (garçon)||❓"]],
-["Où est… ?","Where is… ?",["أَيْنَ الْكِتَاب؟|ayna al-kitâb|Où est le livre ?||📖","الْكِتَاب عَلَى الطَّاوِلَة.|al-kitâb ‘alâ at-tâwila|Le livre est sur la table.||🍽️","أُمِّي فِي الْمَطْبَخ.|oummî fî al-matbakh|Ma mère est dans la cuisine.||🍳","أَنَا فِي الْمَدْرَسَة.|ana fî al-madrasa|Je suis à l’école.||🏫"]],
-["Ce que je fais","What I do",["أَنَا أَكْتُب.|ana aktoub|J’écris.||✍️","أَنَا أَقْرَأ.|ana aqra’|Je lis.||📖","أَنَا أَشْرَب الْمَاء.|ana ashrab al-mâ’|Je bois de l’eau.||💧","أَنَا أَنَام.|ana anâm|Je dors.||😴"]],
-["Il fait, elle fait","He does, she does",["هُوَ يَكْتُب.|houwa yaktoub|Il écrit.||✍️","هِيَ تَقْرَأ.|hiya taqra’|Elle lit.||📖","هُوَ يَلْعَب.|houwa yal‘ab|Il joue.||⚽","هِيَ تَأْكُل.|hiya ta’koul|Elle mange.||🍽️"]],
-["Questions et réponses","Questions and answers",["هَلْ أَنْتَ تِلْمِيذ؟|hal anta tilmîdh|Es-tu un élève ?||🧑‍🎓","نَعَم، أَنَا تِلْمِيذ.|na‘am, ana tilmîdh|Oui, je suis un élève.||✅","هَلْ هَذِهِ قِطَّة؟|hal hâdhihi qitta|Est-ce une chatte ?||🐱","لَا، هَذِهِ أَرْنَب.|lâ, hâdhihi arnab|Non, c’est un lapin.||🐰"]],
-["Les formules du quotidien","Everyday phrases",["صَبَاحُ الْخَيْر.|sabâhou al-khayr|Bonjour (le matin).||🌅","مَسَاءُ الْخَيْر.|masâ’ou al-khayr|Bonsoir.||🌆","السَّلَامُ عَلَيْكُمْ.|as-salâmou ‘alaykoum|Que la paix soit sur vous.||🤝","مَعَ السَّلَامَة.|ma‘a as-salâma|Au revoir.||👋"]]];
-WL[6]=[
-["Je me présente en détail","I introduce myself",["اِسْمِي سَارَة وَأَنَا بِنْت.|ismî Sâra wa-ana bint|Je m’appelle Sara et je suis une fille.||👧","عُمْرِي ثَمَانِي سَنَوَات.|‘oumrî thamânî sanawât|J’ai huit ans.||8️⃣","أَنَا مِنْ بَلَد جَمِيل.|ana min balad djamîl|Je viens d’un beau pays.||🌍","أَتَكَلَّم الْعَرَبِيَّة وَالْفَرَنْسِيَّة.|atakallam al-‘arabiyya wa-l-faransiyya|Je parle arabe et français.||🗣️"]],
-["Ma famille et ma maison","My family and my house",["أَعِيش مَعَ أَبِي وَأُمِّي.|a‘îch ma‘a abî wa-oummî|Je vis avec mon père et ma mère.||👨‍👩‍👧","أَخِي الْكَبِير اِسْمُهُ يُوسُف.|akhî al-kabîr ismouhou Yoûsouf|Mon grand frère s’appelle Youssef.||👦","بَيْتُنَا كَبِير وَجَمِيل.|baytounâ kabîr wa-djamîl|Notre maison est grande et belle.||🏠","نَأْكُل مَعًا فِي الْمَطْبَخ.|na’koul ma‘an fî al-matbakh|Nous mangeons ensemble dans la cuisine.||🍽️"]],
-["Il, elle, ils, elles, nous","He, she, they, we",["الْبَنَات فِي الْحَدِيقَة.|al-banât fî al-hadîqa|Les filles sont dans le jardin.||🌷","هُمْ سُعَدَاء.|houm sou‘adâ’|Ils sont heureux.||😄","هُنَّ فِي الْبَيْت.|hounna fî al-bayt|Elles sont à la maison.||🏠","نَحْنُ أَصْدِقَاء.|nahnou asdiqâ’|Nous sommes amis.||🤝"]],
-["Les couleurs et les qualités","Colours and qualities",["السَّمَاء زَرْقَاء وَالشَّمْس صَفْرَاء.|as-samâ’ zarqâ’ wa-ash-shams safrâ’|Le ciel est bleu et le soleil est jaune.||☀️","التُّفَّاحَة حَمْرَاء وَاللَّيْمُونَة صَفْرَاء.|at-touffâha hamrâ’ wa-l-laymouna safrâ’|La pomme est rouge et le citron est jaune.||🍎","هَذِهِ الْحَقِيبَة جَدِيدَة.|hâdhihi al-haqîba djadîda|Ce cartable est neuf.||🎒","الشَّاي سَاخِن وَالْعَصِير بَارِد.|ash-shây sâkhin wa-l-‘asîr bârid|Le thé est chaud et le jus est froid.||🍵"]],
-["Où est… ? Les lieux","Where is… ? Places",["أَيْنَ أَبِي؟ هُوَ فِي الْعَمَل.|ayna abî ? houwa fî al-‘amal|Où est mon père ? Il est au travail.||🏢","الْقَلَم فَوْقَ الْكِتَاب.|al-qalam fawqa al-kitâb|Le stylo est sur le livre.||✏️","الْقِطَّة أَمَامَ الْبَاب.|al-qitta amâma al-bâb|Le chat est devant la porte.||🐱","أَيْنَ تَسْكُن؟ أَسْكُن هُنَا.|ayna taskoun ? askoun hounâ|Où habites-tu ? J’habite ici.||📍"]],
-["Ma journée","My day",["أَسْتَيْقِظ فِي السَّاعَة السَّابِعَة.|astayqizh fî as-sâ‘a as-sâbi‘a|Je me réveille à sept heures.||⏰","آكُل الْفُطُور مَعَ عَائِلَتِي.|âkoul al-foutour ma‘a ‘â’ilatî|Je prends le petit-déjeuner avec ma famille.||🥐","أَذْهَب إِلَى الْمَدْرَسَة صَبَاحًا.|adhhab ilâ al-madrasa sabâhan|Je vais à l’école le matin.||🏫","أَنَام فِي السَّاعَة التَّاسِعَة.|anâm fî as-sâ‘a at-tâsi‘a|Je dors à neuf heures.||😴"]],
-["Ce que font les autres","What others do",["هُوَ يَذْهَب إِلَى الْعَمَل.|houwa yadhhab ilâ al-‘amal|Il va au travail.||🚶","هِيَ تَطْبُخ الْغَدَاء.|hiya tatboukh al-ghadâ’|Elle prépare le déjeuner.||🍲","الْأَوْلَاد يَلْعَبُون فِي الْحَدِيقَة.|al-awlâd yal‘aboûn fî al-hadîqa|Les garçons jouent dans le jardin.||⚽","الْعُصْفُور يَطِير فِي السَّمَاء.|al-‘ousfoûr yatîr fî as-samâ’|L’oiseau vole dans le ciel.||🐦"]],
-["Manger et boire","Eating and drinking",["أُرِيد الْخُبْز وَالْحَلِيب.|ourîd al-khoubz wa-l-halîb|Je veux du pain et du lait.||🥛","هَلْ تُرِيد الْمَاء؟|hal tourîd al-mâ’ ?|Veux-tu de l’eau ?||💧","أَنَا جَائِع وَأَنْتَ عَطْشَان.|ana djâ’i‘ wa-anta ‘atshân|J’ai faim et toi tu as soif.||🍴","شُكْرًا، الطَّعَام لَذِيذ.|choukran, at-ta‘âm ladhîdh|Merci, la nourriture est délicieuse.||😋"]],
-["Poser des questions","Asking questions",["مَنْ هَذَا؟ هَذَا أَخِي.|man hâdhâ ? hâdhâ akhî|Qui est-ce ? C’est mon frère.||👦","مَا هَذَا؟ هَذَا كِتَاب.|mâ hâdhâ ? hâdhâ kitâb|Qu’est-ce que c’est ? C’est un livre.||📖","كَيْفَ حَالُك؟ أَنَا بِخَيْر.|kayfa hâlouk ? ana bi-khayr|Comment vas-tu ? Je vais bien.||🙂","كَمْ عُمْرُك؟ عُمْرِي تِسْع سَنَوَات.|kam ‘oumrouk ? ‘oumrî tis‘ sanawât|Quel âge as-tu ? J’ai neuf ans.||🎂"]],
-["Les jours et le temps","Days and weather",["الْيَوْم يَوْم الْجُمُعَة.|al-yawm yawm al-djoumou‘a|Aujourd’hui, c’est vendredi.||📅","غَدًا يَوْم السَّبْت.|ghadan yawm as-sabt|Demain, c’est samedi.||🗓️","فِي الصَّيْف الْجَوّ حَارّ.|fî as-sayf al-djaww hârr|En été, il fait chaud.||🌞","الْمَطَر يَنْزِل الْيَوْم.|al-matar yanzil al-yawm|Il pleut aujourd’hui.||🌧️"]],
-["En ville et au marché","In town and at the market",["نَذْهَب إِلَى السُّوق مَعَ أُمِّي.|nadhhab ilâ as-soûq ma‘a oummî|Nous allons au marché avec ma mère.||🛒","أَشْتَرِي الْخُضَار وَالْفَاكِهَة.|ashtarî al-khoudâr wa-l-fâkiha|J’achète des légumes et des fruits.||🥕","كَمْ ثَمَن هَذَا؟|kam thaman hâdhâ ?|Combien ça coûte ?||💰","الطَّبِيب فِي الْمُسْتَشْفَى.|at-tabîb fî al-moustashfâ|Le médecin est à l’hôpital.||🏥"]],
-["La politesse et les formules","Politeness",["الْحَمْدُ لِلَّه، أَنَا بِخَيْر.|al-hamdou li-llâh, ana bi-khayr|Dieu merci, je vais bien.||🤲","تَفَضَّل، اِجْلِس هُنَا.|tafaddal, idjlis hounâ|Je t’en prie, assieds-toi ici.||🪑","شُكْرًا جَزِيلًا يَا صَدِيقِي.|choukran djazîlan yâ sadîqî|Merci beaucoup, mon ami.||🙏","إِلَى اللِّقَاء، أَرَاكَ غَدًا.|ilâ al-liqâ’, arâka ghadan|À bientôt, je te vois demain.||👋"]],
-["Dialogue : je rencontre un ami","Dialogue: I meet a friend",["السَّلَامُ عَلَيْكُمْ!|as-salâmou ‘alaykoum|Sara : Que la paix soit sur vous !||👧","وَعَلَيْكُمُ السَّلَامُ!|wa ‘alaykoumou as-salâm|Ahmed : Et sur vous la paix !||👦","مَا اسْمُكَ؟|mâ ismouka|Sara : Comment t’appelles-tu ?||❓","اِسْمِي أَحْمَد. وَأَنْتِ؟|ismî Ahmad. wa-anti|Ahmed : Je m’appelle Ahmed. Et toi ?||🙋","اِسْمِي سَارَة. تَشَرَّفْنَا!|ismî Sâra. tasharrafnâ|Sara : Je m’appelle Sara. Enchantée !||🤝"]]];
-// Contenus complémentaires : progression graduelle par âge.
-WL[3].push(
-["Les lettres solaires et lunaires","Sun and moon letters",["الشَّمْس|ach-chams|le soleil|the sun|☀️","النُّور|an-noûr|la lumière|the light|💡","السَّمَك|as-samak|le poisson|the fish|🐟","الْقَمَر|al-qamar|la lune|the moon|🌙"]],
-["La hamza au début du mot","Hamza at the beginning",["أَسَد|asad|un lion|a lion|🦁","إِبْرِيق|ibrîq|une théière|a jug|🫖","أُمّ|oumm|une mère|a mother|👩","إِسْم|ism|un nom|a name|🏷️"]],
-["La voyelle finale","The final vowel",["كِتَابٌ|kitâboun|un livre|a book|📘","قَلَمٌ|qalamoun|un stylo|a pen|✏️","بَيْتٌ|baytoun|une maison|a house|🏠","وَلَدٌ|waladoun|un garçon|a boy|👦"]],
-["L’alif maqṣūra","Alif maqṣura",["فَتَى|fatâ|un jeune garçon|a young boy|🧒","هُدَى|houdâ|un prénom|a name|🌟","عَصَا|‘asâ|un bâton|a stick|🪄","مُسْتَشْفَى|moustachfâ|un hôpital|a hospital|🏥"]],
-["Révision : lis et comprends","Review: read and understand",["فِي الْبَيْتِ بَابٌ|fî al-bayti bâboun|Dans la maison, il y a une porte|There is a door in the house|🚪","الْقِطَّةُ تَحْتَ الْكُرْسِيِّ|al-qittatou tahta al-koursiyy|Le chat est sous la chaise|The cat is under the chair|🐱","أَنَا أَقْرَأُ كِتَابًا|ana aqra’ou kitâban|Je lis un livre|I am reading a book|📖","الشَّمْسُ فِي السَّمَاءِ|ach-chamsou fî as-samâ’|Le soleil est dans le ciel|The sun is in the sky|🌞"]]
-);
-WL[4].push(
-["Les fruits et les légumes","Fruit and vegetables",["بُرْتُقَال|bourtouqâl|une orange|an orange|🍊","عِنَب|‘inab|du raisin|grapes|🍇","جَزَر|jazar|des carottes|carrots|🥕","خِيَار|khiyâr|un concombre|a cucumber|🥒","بَطَاطَا|batâta|une pomme de terre|a potato|🥔","فَرَاوِلَة|farâwila|une fraise|a strawberry|🍓"]],
-["Les positions","Positions",["فَوْقَ|fawqa|au-dessus de|above|⬆️","تَحْتَ|tahta|sous|under|⬇️","أَمَامَ|amâma|devant|in front of|➡️","خَلْفَ|khalfa|derrière|behind|⬅️","دَاخِلَ|dâkhila|à l’intérieur de|inside|🏠","بِجَانِبِ|bijânibi|à côté de|next to|↔️"]],
-["Les jours de la semaine","Days of the week",["الأَحَد|al-ahad|dimanche|Sunday|📅","الاثْنَيْن|al-ithnayn|lundi|Monday|📅","الثُّلَاثَاء|ath-thoulâthâ’|mardi|Tuesday|📅","الأَرْبِعَاء|al-arbi‘â’|mercredi|Wednesday|📅","الخَمِيس|al-khamîs|jeudi|Thursday|📅","الجُمُعَة|al-djoumou‘a|vendredi|Friday|🕌","السَّبْت|as-sabt|samedi|Saturday|🌞"]],
-["Les émotions","Feelings",["سَعِيد|sa‘îd|content|happy|😊","حَزِين|hazîn|triste|sad|😢","غَاضِب|ghâdib|fâché|angry|😠","خَائِف|khâ’if|effrayé|afraid|😟","مُتْعَب|mout‘ab|fatigué|tired|😴","مَرِيض|marîd|malade|ill|🤒"]],
-["Décrire une chose","Describe something",["الْوَرْدَةُ جَمِيلَةٌ|al-wardatou jamîlatoun|La fleur est jolie|The flower is beautiful|🌹","الْحَقِيبَةُ جَدِيدَةٌ|al-haqîbatou jadîdatoun|Le sac est neuf|The bag is new|🎒","الْمَاءُ بَارِدٌ|al-mâ’ou bâridoun|L’eau est froide|The water is cold|💧","الطَّعَامُ لَذِيذٌ|at-ta‘âmou ladhîdhoun|Le repas est délicieux|The food is delicious|😋"]]
-);
-WL[5].push(
-["Le masculin et le féminin","Masculine and feminine",["هَذَا وَلَدٌ صَغِيرٌ.|hâdhâ waladoun saghîr|Voici un petit garçon.||👦","هَذِهِ بِنْتٌ صَغِيرَةٌ.|hâdhihi bintoun saghîra|Voici une petite fille.||👧","هَذَا كِتَابٌ جَدِيدٌ.|hâdhâ kitâboun jadîd|Voici un livre neuf.||📘","هَذِهِ حَقِيبَةٌ جَدِيدَةٌ.|hâdhihi haqîbatoun jadîda|Voici un sac neuf.||🎒"]],
-["Les prépositions","Prepositions",["الْكِتَابُ فَوْقَ الطَّاوِلَةِ.|al-kitâbou fawqa at-tâwila|Le livre est sur la table.||📖","الْقِطَّةُ تَحْتَ السَّرِيرِ.|al-qittatou tahta as-sarîr|Le chat est sous le lit.||🐱","أَنَا فِي الْبَيْتِ.|ana fî al-bayt|Je suis dans la maison.||🏠","الْمَدْرَسَةُ بِجَانِبِ الْحَدِيقَةِ.|al-madrasa bijânib al-hadîqa|L’école est à côté du jardin.||🏫"]],
-["Au passé : hier","Past tense: yesterday",["أَمْسِ ذَهَبْتُ إِلَى الْمَدْرَسَةِ.|amsi dhahabtou ilâ al-madrasa|Hier, je suis allé à l’école.||🏫","أَمْسِ لَعِبْتُ مَعَ صَدِيقِي.|amsi la‘ibtou ma‘a sadîqî|Hier, j’ai joué avec mon ami.||⚽","أَمْسِ قَرَأْتُ قِصَّةً.|amsi qara’tou qissatan|Hier, j’ai lu une histoire.||📚","أَمْسِ زُرْتُ جَدَّتِي.|amsi zourtou djaddatî|Hier, j’ai rendu visite à ma grand-mère.||👵"]],
-["Relier deux idées","Connect two ideas",["أُحِبُّ الْقِرَاءَةَ لِأَنَّهَا مُفِيدَةٌ.|ouhibbou al-qirâ’ata li’annahâ moufîda|J’aime la lecture parce qu’elle est utile.||📚","أَلْعَبُ ثُمَّ أَدْرُسُ.|al‘abou thoumma adrous|Je joue puis j’étudie.||🎲","أَغْسِلُ يَدَيَّ قَبْلَ الطَّعَامِ.|aghsilou yadayya qabla at-ta‘âm|Je me lave les mains avant le repas.||🧼","أَذْهَبُ إِلَى الْحَدِيقَةِ وَأَلْعَبُ.|adhhabou ilâ al-hadîqa wa-al‘ab|Je vais au jardin et je joue.||🌳"]],
-["Petit texte : ma journée","Short text: my day",["أَسْتَيْقِظُ صَبَاحًا.|astayqizou sabâhan|Je me réveille le matin.||🌅","أَتَنَاوَلُ الْفُطُورَ مَعَ أُسْرَتِي.|atanâwalou al-foutoûra ma‘a ousratî|Je prends le petit-déjeuner avec ma famille.||🥣","أَذْهَبُ إِلَى الْمَدْرَسَةِ.|adhhabou ilâ al-madrasa|Je vais à l’école.||🎒","أَعُودُ إِلَى الْبَيْتِ مَسَاءً.|a‘oûdou ilâ al-bayti masâ’an|Je rentre à la maison le soir.||🏡"]]
-);
-WL[6].push(
-["Dialogue : à l’école","Dialogue: at school",["صَبَاحُ الْخَيْرِ يَا أُسْتَاذُ.|sabâhou al-khayri yâ oustâdh|Élève : Bonjour, monsieur.||🏫","صَبَاحُ النُّورِ. كَيْفَ حَالُكَ؟|sabâhou an-noûr. kayfa hâlouk|Professeur : Bonjour. Comment vas-tu ?||👨‍🏫","أَنَا بِخَيْرٍ، شُكْرًا.|ana bi-khayr, choukran|Élève : Je vais bien, merci.||🙂","اِفْتَحْ كِتَابَكَ مِنْ فَضْلِكَ.|iftah kitâbaka min fadlik|Professeur : Ouvre ton livre, s’il te plaît.||📖"]],
-["Dialogue : demander son chemin","Dialogue: asking for directions",["عَفْوًا، أَيْنَ الْمَكْتَبَةُ؟|‘afwan, ayna al-maktaba|Excusez-moi, où est la bibliothèque ?||📚","الْمَكْتَبَةُ بِجَانِبِ الْمَدْرَسَةِ.|al-maktaba bijânib al-madrasa|La bibliothèque est à côté de l’école.||🏫","هَلْ هِيَ بَعِيدَةٌ؟|hal hiya ba‘îda|Est-elle loin ?||❓","لَا، هِيَ قَرِيبَةٌ. شُكْرًا!|lâ, hiya qarîba. choukran|Non, elle est proche. Merci !||😊"]],
-["Décrire sa chambre","Describe your room",["غُرْفَتِي صَغِيرَةٌ وَلَكِنَّهَا جَمِيلَةٌ.|ghourfatî saghîra wa-lâkinna-hâ jamîla|Ma chambre est petite mais jolie.||🛏️","فِيهَا سَرِيرٌ وَمَكْتَبٌ.|fîhâ sarîroun wa-maktab|Il y a un lit et un bureau.||🛌","كِتَابِي فَوْقَ الْمَكْتَبِ.|kitâbî fawqa al-maktab|Mon livre est sur le bureau.||📘","أُرَتِّبُ غُرْفَتِي كُلَّ يَوْمٍ.|ourattibou ghourfatî kulla yawm|Je range ma chambre chaque jour.||🧹"]],
-["Raconter au futur","Talk about the future",["غَدًا سَأَذْهَبُ إِلَى الْحَدِيقَةِ.|ghadan sa-adhhabou ilâ al-hadîqa|Demain, j’irai au jardin.||🌳","سَأَلْعَبُ مَعَ أَصْدِقَائِي.|sa-al‘abou ma‘a asdiqâ’î|Je jouerai avec mes amis.||⚽","سَأَقْرَأُ قِصَّةً جَدِيدَةً.|sa-aqra’ou qissatan jadîda|Je lirai une nouvelle histoire.||📖","ثُمَّ سَأَزُورُ جَدِّي.|thoumma sa-azoûrou djaddî|Puis, je rendrai visite à mon grand-père.||👴"]],
-["Petit texte : une sortie","Short text: an outing",["فِي يَوْمِ الْعُطْلَةِ ذَهَبْنَا إِلَى الْبَحْرِ.|fî yawmi al-‘outla dhahabnâ ilâ al-bahr|Pendant les vacances, nous sommes allés à la mer.||🌊","كَانَ الْجَوُّ جَمِيلًا وَالشَّمْسُ مُشْرِقَةً.|kâna al-djaww jamîlan wa-ach-chams mou chriqa|Il faisait beau et le soleil brillait.||☀️","لَعِبْنَا عَلَى الرَّمْلِ وَجَمَعْنَا الأَصْدَافَ.|la‘ibnâ ‘alâ ar-raml wa-djama‘nâ al-asdâf|Nous avons joué sur le sable et ramassé des coquillages.||🐚","عُدْنَا إِلَى الْبَيْتِ سُعَدَاءَ.|‘oudnâ ilâ al-bayti sou‘adâ’|Nous sommes rentrés heureux à la maison.||🏡"]]
-);
-
-function pw(s){var a=s.split("|");return{a:a[0],t:a[1],f:a[2],e:a[3]||a[2],m:a[4]||"•"}}
-var GM=null;
-function lvw(){var D=WL[view],Z=+view-1,n=lang=="fr"?0:1;
-if(ls===null)return hdr(1)+'<h1>'+t("lvl")+' '+view+' · '+AGE[Z]+' '+t("yrs")+'</h1><p class="hint">'+t("pickl")+'</p>'+D.map(function(l,i){return '<button class="lsn" data-wl="'+i+'"><b>'+(i+1)+'</b> · '+l[n]+'</button>'}).join("");
-var l=D[ls],ws=l[2].map(pw),h=hdr(1).replace('data-a="home">← '+t("home"),'data-a="list">← '+t("lessons"))+'<h1>'+(ls+1)+' · '+l[n]+'</h1><div class="tabs">'+["r","g","c"].map(function(k){return '<button data-x="'+k+'" class="'+(st==k?"on":"")+'">'+t(k=="r"?"sr":k=="g"?"g":"m")+'</button>'}).join("")+'</div><div style="--lc:'+LC[ls%4]+'">';
-if(st=="r")return h+'<p class="hint">'+t("tap")+'</p><div class="wg">'+ws.map(function(w,i){return '<button data-q="'+i+'"><span class="em">'+w.m+'</span><span class="w ar">'+w.a+'</span><small>'+w.t+'</small><span class="t">'+w[lang=="fr"?"f":"e"]+'</span></button>'}).join("")+'</div></div>';
-if(st=="c")return h+mathg()+'</div>';
-if(!GM)GM={n:0,s:0,k:0,o:null,ord:sh(ws.map(function(x,i){return i}))};
-if(GM.n>=ws.length)return h+'<div class="end"><div class="em">'+(GM.s==ws.length?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+GM.s+' '+t("of")+' '+ws.length+'</p><button class="btn" id="again2">'+t("again")+'</button></div></div>';
-var w=ws[GM.ord[GM.n]];GM.c=w.a;
-if(!GM.o){var pool=[];for(var j=0;j<D.length;j++)D[j][2].forEach(function(s){var p=pw(s);if(p.a!=w.a&&pool.indexOf(p.a)<0)pool.push(p.a)});GM.o=sh([w.a].concat(sh(pool).slice(0,3)))}
-return h+'<div class="bar"><span>'+(GM.n+1)+' / '+ws.length+'</span><span>'+t("sc")+' : '+GM.s+'</span></div><div class="q"><div class="em">'+w.m+'</div><div class="w">'+w[lang=="fr"?"f":"e"]+'</div><p style="margin:0;font-weight:700">'+(view>4?t("q3"):t("q2"))+'</p></div><div class="opts sm">'+GM.o.map(function(y){return '<button class="ar" data-z="'+y+'">'+y+'</button>'}).join("")+'</div></div>'}
-
-var P=["","b","t","th","j","ḥ","kh","d","dh","r","z","s","ch","ṣ","ḍ","ṭ","ẓ","ʿ","gh","f","q","k","l","m","n","h","w","y"],G=["بتثني","جحخ","دذرزو","سشصض","طظكلا","عغفق","مهو"],HM=["\u064E","\u064F","\u0650"],X=null,ls=null,st="o";
-var W=[["أم","maman","mom","أسد","un lion","a lion"],["باب","une porte","a door","بيت","une maison","a house"],["تاج","une couronne","a crown","تمر","des dattes","dates"],["ثلج","la neige","snow","ثوب","une robe","a dress"],["جزر","des carottes","carrots","جبل","une montagne","a mountain"],["حوت","une baleine","a whale","حليب","du lait","milk"],["خيمة","une tente","a tent","خبز","du pain","bread"],["دار","un foyer","a home","دلو","un seau","a bucket"],["ذئب","un loup","a wolf","ذهب","l’or","gold"],["ربيع","le printemps","spring","رمل","le sable","sand"],["زيت","de l’huile","oil","زهرة","une fleur","a flower"],["سيّارة","une voiture","a car","سماء","le ciel","the sky"],["شاي","du thé","tea","شمس","le soleil","the sun"],["صورة","une image","a picture","صابون","du savon","soap"],["ضيف","un invité","a guest","ضوء","la lumière","light"],["طبيب","un médecin","a doctor","طفل","un enfant","a child"],["ظهر","le dos","the back","ظلّ","une ombre","a shadow"],["علم","un drapeau","a flag","عنب","du raisin","grapes"],["غداء","le déjeuner","lunch","غابة","une forêt","a forest"],["فم","une bouche","a mouth","فراشة","un papillon","a butterfly"],["قلم","un stylo","a pen","قمر","la lune","the moon"],["كرة","un ballon","a ball","كتاب","un livre","a book"],["لعبة","un jouet","a toy","ليل","la nuit","night"],["ماء","de l’eau","water","مدرسة","une école","a school"],["نهر","une rivière","a river","نجمة","une étoile","a star"],["هدية","un cadeau","a gift","هلال","un croissant","a crescent"],["ورقة","une feuille","a leaf","ولد","un garçon","a boy"],["ياسمين","du jasmin","jasmine","يوم","un jour","a day"]];
-function strip(w){return w.replace(/[\u064B-\u0650\u0652]/g,"")}
-function sh(a){return a.sort(function(){return Math.random()-.5})}
-function F(c,k){return k==0?c:k==1?c+"\u200D":k==2?"\u200D"+c+"\u200D":"\u200D"+c}
-function SY(){return ls==0?["أَ","أُ","إِ"]:HM.map(function(m){return L[ls][0]+m})}
-function setX(){var c=L[ls][0],g=(G.filter(function(s){return s.indexOf(c)>=0})[0]||"").replace(c,""),p=(g+sh("ابتثجحخدذرزسشصضطظعغفقكلمنهوي".split("")).join("")).split("").filter(function(x,i,a){return x!=c&&a.indexOf(x)==i});
-X={s:sh([c,c,c].concat(p.slice(0,5))),h:{},a:0,o:sh([c].concat(p.slice(0,3)))}}
-function lv2(){var d=L[ls===null?0:ls];
-if(ls===null)return hdr(1)+'<h1>'+t("lvl")+' 2 · '+AGE[1]+' '+t("yrs")+'</h1><p class="hint">'+t("pick")+'</p><div class="grid">'+L.map(function(x,i){return '<button data-ls="'+i+'" style="--lc:'+LC[i%4]+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'}).join("")+'</div>';
-var h=hdr(1).replace('data-a="home">← '+t("home"),'data-a="list">← '+t("lessons"))+'<h1>'+(ls+1)+' · '+d[1]+'</h1><div class="tabs">'+["o","t","p","r","c"].map(function(k){return '<button data-u="'+k+'" class="'+(st==k?"on":"")+'">'+t(k=="c"?"m":"s"+k)+'</button>'}).join("")+'</div><div style="--lc:'+LC[ls%4]+'">';
-if(st=="o")h+='<div class="det l2"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(ls)+'</div></div><button class="say" data-s="'+ls+'">'+t("say")+'</button></div><div class="forms">'+[0,1,2,3].map(function(k){return '<div><span class="ar">'+F(d[0],k)+'</span><small>'+t("f"+k)+'</small></div>'}).join("")+'</div>'+("ادذرزو".indexOf(d[0])>=0?'<p class="hint">'+t("nj")+'</p>':"");
-if(st=="t")h+='<p class="hint">'+t("tr")+'</p><div class="pad"><div class="g ar">'+d[0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn" id="clr">'+t("clr")+'</button></div>';
-if(st=="p"){var s=SY(),x=ls==26?["oua","ou","oui"]:[P[ls]+"a",P[ls]+"ou",P[ls]+"i"],f=0,w=strip(d[3]);for(var k in X.h)if(X.h[k]=="ok")f++;
-h+='<div class="card"><b>1 · '+t("e1")+'</b><div class="syl">'+s.map(function(y,k){return '<button data-y="'+k+'"><span class="ar">'+y+'</span><small>'+x[k]+'</small></button>'}).join("")+'</div></div><div class="card"><b>2 · '+t("e2")+' '+f+'/3</b><div class="circ">'+X.s.map(function(y,i){return '<button class="ar '+(X.h[i]||"")+'" data-c="'+i+'">'+y+'</button>'}).join("")+'</div></div><div class="card"><b>3 · '+t("e3")+'</b><div class="em">'+d[2]+'</div><div class="w ar">'+(X.a?'<span style="color:var(--lc)">'+w[0]+'</span>':'<span class="bl">؟</span>')+w.slice(1)+'</div><div class="opts">'+X.o.map(function(y){return '<button class="ar '+(X.a?(y==d[0]?"ok":y==X.p?"no":""):"")+'" data-w="'+y+'">'+y+'</button>'}).join("")+'</div></div>'}
-if(st=="r")h+=[0,1].map(function(k){return '<div class="card"><div class="w ar">'+W[ls][k*3]+'</div><div class="t">'+W[ls][k*3+(lang=="en"?2:1)]+'</div><button class="say" data-k="'+k+'">'+t("say")+'</button></div>'}).join("");
-if(st=="c")h+=mathg();
-return h+'</div>'}
-
-function say(x){try{var u=new SpeechSynthesisUtterance(x);u.lang="ar-SA";u.rate=.8;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
-function tr(i){return L[i][lang=="fr"?4:5]}
-function hdr(back){return '<div class="top">'+(back?'<button class="back" data-a="home">← '+t("home")+'</button>':'<span></span>')+'<div class="lang"><button data-l="fr" class="'+(lang=="fr"?"on":"")+'">FR</button><button data-l="en" class="'+(lang=="en"?"on":"")+'">EN</button></div></div>'}
-function render(){app.className=(view==5||view==6)?"ph":"";document.documentElement.lang=lang;var c=view=="home"?COL[0]:COL[parseInt(view)-1];app.style.setProperty("--c",c);
-if(view=="home"){var h=hdr(0)+'<div class="hero"><div class="ar">أَتَعَلَّمُ العَرَبِيَّةَ</div><h1>'+(lang=="fr"?"J’apprends l’arabe":"I learn Arabic")+'</h1><p>'+t("sub")+'</p></div><div class="note"><span>🛡️</span><div>'+t("note")+'</div></div><div class="levels">';
-for(var i=0;i<6;i++){h+='<button class="lv" style="--c:'+COL[i]+'" data-v="'+(i+1)+'"><em>'+IC[i]+'</em><span>'+t("lvl")+'</span><b>'+(i+1)+'</b><strong>'+TH[lang][i]+'</strong><small>'+AGE[i]+' '+t("yrs")+'</small></button>'}
-app.innerHTML=h+'</div>';return}
-if(view>2&&view<7){app.innerHTML=lvw();return}
-if(view=="2"){app.innerHTML=lv2();if(ls!==null&&st=="t")initCanvas();return}
-var h=hdr(1)+'<h1>'+t("lvl")+' 1 · '+AGE[0]+' '+t("yrs")+'</h1><div class="tabs">'+["a","t","g","v","m"].map(function(k){return '<button data-t="'+k+'" class="'+(tab==k?"on":"")+'">'+t(k)+'</button>'}).join("")+'</div>';
-if(tab=="a"){var d=L[sel],lc=LC[sel%4];h+='<div class="det l1" style="--lc:'+lc+'"><div class="big ar">'+d[0]+'</div><div class="em">'+d[2]+'</div><div><span class="w ar">'+d[3]+'</span><div class="t">'+d[1]+' · '+tr(sel)+'</div></div><button class="say" data-s="'+sel+'">'+t("say")+'</button></div><p class="hint">'+t("tap")+'</p><div class="grid">';
-L.forEach(function(x,i){h+='<button data-i="'+i+'" style="--lc:'+LC[i%4]+'" class="'+(i==sel?"on":"")+'"><span class="ar">'+x[0]+'</span><small>'+x[1]+'</small></button>'});h+='</div>'}
-if(tab=="t"){h+='<p class="hint">'+t("tr")+'</p><div class="pad" style="--lc:'+LC[tsel%4]+'"><div class="g ar">'+L[tsel][0]+'</div><canvas id="cv"></canvas></div><div class="row"><button class="btn o" data-n="-1">→</button><button class="btn" id="clr">'+t("clr")+'</button><button class="btn o" data-n="1">←</button></div>'}
-if(tab=="g"){h+=game()}
-if(tab=="v"){var vw=W[sel];h+='<p class="hint">'+(lang=="fr"?"Découvre deux mots qui commencent par cette lettre.":"Discover two words that begin with this letter.")+'</p><div class="wg">'+[0,1].map(function(k){return '<button data-k="'+k+'"><span class="em">'+L[sel][2]+'</span><span class="w ar">'+vw[k*3]+'</span><small>'+vw[k*3+(lang=="fr"?1:2)]+'</small><span class="t">'+(lang=="fr"?"Écouter":"Listen")+'</span></button>'}).join("")+'</div>'}
-if(tab=="m"){h+=mathg()}
-app.innerHTML=h;if(tab=="t")initCanvas()}
-function game(){if(!Q)Q={n:0,s:0,locked:0,cur:null};if(Q.n>=10){return '<div class="end"><div class="em">'+(Q.s>7?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+Q.s+' '+t("of")+' 10</p><button class="btn" id="again">'+t("again")+'</button></div>'}
-if(!Q.cur){var a=Math.floor(Math.random()*28),o=[a];while(o.length<4){var r=Math.floor(Math.random()*28);if(o.indexOf(r)<0)o.push(r)}o.sort(function(){return Math.random()-.5});Q.cur={a:a,o:o}}
-var a=Q.cur.a;return '<div class="bar"><span>'+(Q.n+1)+' / 10</span><span>'+t("sc")+' : '+Q.s+'</span></div><div class="q"><div class="em">'+L[a][2]+'</div><div class="w ar">'+L[a][3]+'</div><div class="hint">'+tr(a)+'</div><p style="margin:0;font-weight:700">'+t("q")+'</p></div><div class="opts">'+Q.cur.o.map(function(i){return '<button class="ar" data-o="'+i+'">'+L[i][0]+'</button>'}).join("")+'</div>'}
-
-var MG=null,AQ={mc:"كَمْ عَدَدُهَا؟",mq:"مَا النَّتِيجَةُ؟",ma:"مَا العَدَدُ الَّذِي يَأْتِي بَعْدَهُ؟",mv:"مَا العَدَدُ الَّذِي يَأْتِي قَبْلَهُ؟",mb:"أَيُّ عَدَدٍ هُوَ الأَكْبَرُ؟",ms:"مَا العَدَدُ النَّاقِصُ؟",mo:"كَمِ المَجْمُوعُ؟",md:"مَا ضِعْفُ هَذَا العَدَدِ؟",mh:"مَا نِصْفُ هَذَا العَدَدِ؟"};
-function rn(x,y){return x+Math.floor(Math.random()*(y-x+1))}
-function rep(n,e){return new Array(n+1).join(e+" ")}
-function mkq(){var v=+view||1,E=["🍎","🐟","⭐","🎈","🚗","🍌","🐥","🌸"],e=E[rn(0,7)],TY={1:"cavbs",2:"cavbso",3:"obpsx",4:"pxsdb",5:"pxtds",6:"pxtqd"}[v],k=TY.charAt(rn(0,TY.length-1)),mx={1:5,2:10,3:10,4:10,5:20,6:50}[v],r,tx="",em="",q="mq",o=null,a,b,c,x;
-if(k=="c"){r=rn(1,v==1?5:10);em=rep(r,e);q="mc"}
-else if(k=="a"){x=rn(1,mx-1);r=x+1;tx=""+x;q="ma"}
-else if(k=="v"){x=rn(2,mx);r=x-1;tx=""+x;q="mv"}
-else if(k=="b"){var lim=v==1?9:v==2?20:100;a=rn(1,lim);do{b=rn(1,lim)}while(b==a);r=Math.max(a,b);tx=a+" · "+b;q="mb";o=sh([a,b])}
-else if(k=="s"){var st=v<4?1:v==4?2:v==5?5:10,s0=st*rn(0,4)+(st==1?rn(1,5):0),h=rn(0,3),ar=[];for(var i=0;i<4;i++)ar.push(i==h?"?":s0+i*st);r=s0+h*st;tx=ar.join(" , ");q="ms"}
-else if(k=="o"){if(v==2){a=rn(1,4);b=rn(1,5-a)}else{a=rn(1,5);b=rn(1,5)}r=a+b;em=rep(a,e)+" ➕ "+rep(b,e);q="mo"}
-else if(k=="p"){if(v>=4&&Math.random()<.45){a=rn(2,mx);b=rn(1,a-1);r=a-b;tx=a+" − "+b+" = ?"}else{a=rn(1,mx-1);b=rn(1,mx-a);r=a+b;tx=a+" + "+b+" = ?"}}
-else if(k=="x"){a=rn(1,mx-1);b=rn(1,mx-a);c=a+b;q="ms";var w=Math.random();if(v>=5&&w<.35){r=b;tx=c+" − ? = "+a}else if(w<.7){r=b;tx=a+" + ? = "+c}else{r=a;tx="? + "+b+" = "+c}}
-else if(k=="d"){if(v==6&&Math.random()<.5){x=2*rn(2,15);r=x/2;q="mh"}else{x=v==4?rn(1,5):v==5?rn(2,10):rn(5,25);r=2*x;q="md"}tx=""+x}
-else if(k=="t"){if(v==5){a=[2,5,10][rn(0,2)];b=rn(1,10)}else{a=rn(2,9);b=rn(2,9)}r=a*b;tx=a+" × "+b+" = ?"}
-else{b=rn(2,9);r=rn(2,9);a=b*r;tx=a+" ÷ "+b+" = ?"}
-if(!o){o=[r];var sp=r>20?6:3;while(o.length<4){var z=Math.max(0,r+rn(-sp,sp));if(o.indexOf(z)<0)o.push(z)}o=sh(o)}
-return{r:r,t:tx,e:em,q:q,o:o}}
-function mathg(){if(!MG)MG={n:0,s:0,k:0,c:null};
-if(MG.n>=10)return '<div class="end"><div class="em">'+(MG.s>7?"🏆":"⭐")+'</div><h2>'+t("bravo")+'</h2><p>'+MG.s+' '+t("of")+' 10</p><button class="btn" id="again3">'+t("again")+'</button></div>';
-if(!MG.c)MG.c=mkq();var c=MG.c;
-return '<div class="bar"><span>'+(MG.n+1)+' / 10</span><span>'+t("sc")+' : '+MG.s+'</span></div><div class="q">'+(c.e?'<div class="cnt">'+c.e+'</div>':'<div class="mq" dir="ltr">'+c.t+'</div>')+'<p style="margin:0;font-weight:700">'+t(c.q)+'</p><button class="aq ar" data-qa="'+c.q+'">🔊 '+AQ[c.q]+'</button></div><div class="opts">'+c.o.map(function(n){return '<button data-m="'+n+'">'+n+'</button>'}).join("")+'</div>'}
-function initCanvas(){var cv=document.getElementById("cv"),r=cv.getBoundingClientRect(),k=window.devicePixelRatio||1;cv.width=r.width*k;cv.height=r.height*k;var x=cv.getContext("2d");x.scale(k,k);x.lineWidth=r.width/24;x.lineCap=x.lineJoin="round";x.strokeStyle=LC[tsel%4];var dn=0;
-function p(e){var b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]}
-cv.onpointerdown=function(e){dn=1;cv.setPointerCapture(e.pointerId);var q=p(e);x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[0]+.1,q[1]);x.stroke()};
-cv.onpointermove=function(e){if(!dn)return;var q=p(e);x.lineTo(q[0],q[1]);x.stroke();x.beginPath();x.moveTo(q[0],q[1])};
-cv.onpointerup=cv.onpointercancel=function(){dn=0};
-document.getElementById("clr").onclick=function(){x.clearRect(0,0,r.width,r.height)}}
-app.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;
-if(d.l){lang=d.l}else if(d.a=="home"){view="home";ls=null}else if(d.a=="list"){ls=null}else if(d.v){view=d.v;tab="a";ls=null;MG=null}else if(d.ls!==undefined){ls=+d.ls;st="o";setX()}else if(d.u){st=d.u;if(st=="t")tsel=ls;if(st=="c")MG=null}else if(d.y!==undefined){say(SY()[+d.y])}else if(d.k!==undefined){say(view=="1"?W[sel][+d.k*3]:W[ls][+d.k*3])}else if(d.c!==undefined){if(!X.h[+d.c])X.h[+d.c]=X.s[+d.c]==L[ls][0]?"ok":"no"}else if(d.w!==undefined){if(!X.a){X.a=1;X.p=d.w}}else if(d.wl!==undefined){ls=+d.wl;st="r";GM=null}else if(d.x){st=d.x;GM=null;MG=null}else if(d.q!==undefined){say(pw(WL[view][ls][2][+d.q]).a)}else if(d.z!==undefined){if(GM.k)return;GM.k=1;var ok2=d.z==GM.c;b.classList.add(ok2?"ok":"no");if(ok2)GM.s++;else{var g2=app.querySelector('[data-z="'+GM.c+'"]');if(g2)g2.classList.add("ok")}say(GM.c);setTimeout(function(){GM.n++;GM.o=null;GM.k=0;render()},1100);return}else if(b.id=="again2"){GM=null}else if(d.t){tab=d.t;if(tab=="g")Q=null;if(tab=="m")MG=null}
-else if(d.i!==undefined){sel=+d.i;say(L[sel][3])}else if(d.s!==undefined){say(L[+d.s][3])}
-else if(d.n){tsel=(tsel+ +d.n+28)%28}
-else if(b.id=="again"){Q=null}
-else if(b.id=="again3"){MG=null}
-else if(d.qa){say(AQ[d.qa]);return}
-else if(d.m!==undefined){if(MG.k)return;MG.k=1;var ok3=+d.m==MG.c.r;b.classList.add(ok3?"ok":"no");if(ok3){MG.s++;say(String(MG.c.r))}else{var g3=app.querySelector('[data-m="'+MG.c.r+'"]');if(g3)g3.classList.add("ok")}setTimeout(function(){MG.n++;MG.c=null;MG.k=0;render()},1100);return}
-else if(d.o!==undefined){if(Q.locked)return;Q.locked=1;var ok=+d.o==Q.cur.a;b.classList.add(ok?"ok":"no");if(ok){Q.s++;say(L[Q.cur.a][3])}else{var g=app.querySelector('[data-o="'+Q.cur.a+'"]');if(g)g.classList.add("ok")}
-setTimeout(function(){Q.n++;Q.cur=null;Q.locked=0;render()},1100);return}
-else return;render()});
-render();
+const ids=['entreprise','adresse','contrat','objet','montantContrat','compte','mf','nis','rc','article','lieu','dateSituation','numero'];
+const fmt=n=>(Number(n)||0).toLocaleString('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const val=id=>Number(document.getElementById(id)?.value)||0;
+function projectSync(){document.querySelectorAll('[data-project]').forEach(el=>{el.value=document.getElementById(el.dataset.project)?.value||''});document.getElementById('dNumero').value=document.getElementById('numero').value;document.getElementById('cDate').value=document.getElementById('dateSituation').value;document.getElementById('dDate').value=document.getElementById('dateSituation').value;document.getElementById('certDate').value=document.getElementById('dateSituation').value;}
+function saveAll(){const data={};ids.forEach(id=>data[id]=document.getElementById(id).value);data.decompte=[...document.querySelectorAll('#rows tr')].map(tr=>[...tr.querySelectorAll('input')].map(i=>i.value));['rabais','tvaD','decompteLettres','avancesTotales','approTotal','autres1','precedent','avancesRecues','autres2','remboursement','recupAvance','recupAppro','autres3','retenuePct','tvaPct','certLettres','dNumero','dDate','cDate','certDate'].forEach(id=>data[id]=document.getElementById(id)?.value);localStorage.setItem('situationsTravauxV1',JSON.stringify(data));alert('Données enregistrées dans ce navigateur.');}
+function loadAll(){try{const d=JSON.parse(localStorage.getItem('situationsTravauxV1')||'{}');ids.forEach(id=>{if(d[id]!==undefined)document.getElementById(id).value=d[id]});if(d.decompte){document.getElementById('rows').innerHTML='';d.decompte.forEach(r=>addRow(r))}Object.keys(d).filter(k=>document.getElementById(k)&&k!=='decompte').forEach(k=>document.getElementById(k).value=d[k]);}catch(e){}}
+function resetAll(){if(confirm('Effacer les données enregistrées dans ce navigateur ?')){localStorage.removeItem('situationsTravauxV1');location.reload()}}
+function addRow(data=[]){const tr=document.createElement('tr');const fields=[['text',''],['text',''],['text',''],['number','0'],['number','0'],['number','0'],['number',''],['number','0'],['number',''],['number','']];fields.forEach(([type,def],i)=>{const td=document.createElement('td');const inp=document.createElement('input');inp.type=type;inp.value=data[i]??def;if(i===0||i===1||i===2)inp.className='txt';if(type==='number')inp.step='0.001';if(i===6||i===8||i===9)inp.readOnly=true;inp.addEventListener('input',calcDecompte);td.appendChild(inp);tr.appendChild(td)});const td=document.createElement('td');td.className='no-print';const b=document.createElement('button');b.textContent='×';b.className='action danger';b.onclick=()=>{tr.remove();calcDecompte()};td.appendChild(b);tr.appendChild(td);document.getElementById('rows').appendChild(tr);calcDecompte()}
+function rowData(tr){return [...tr.querySelectorAll('input')]}
+function calcDecompte(){let hm=0,hc=0;document.querySelectorAll('#rows tr').forEach(tr=>{const a=rowData(tr);const conv=Number(a[3].value)||0,prev=Number(a[4].value)||0,month=Number(a[5].value)||0,price=Number(a[7].value)||0,cum=prev+month,mm=month*price,mc=cum*price;a[6].value=cum.toFixed(3);a[8].value=mm.toFixed(2);a[9].value=mc.toFixed(2);hm+=mm;hc+=mc});const r=val('rabais')/100,t=val('tvaD')/100,rm=hm*r,rc=hc*r,nm=hm-rm,ttm=nm*(1+t),ttc=(hc-rc)*(1+t);[['htMois',hm],['htCum',hc],['rabMois',rm],['rabCum',rc],['netMois',nm],['tvaMois',nm*t],['ttcMois',ttm],['ttcCum',ttc]].forEach(([id,n])=>document.getElementById(id).textContent=fmt(n));calcCert()}
+function calcCert(){const cum=val('htCum')*(1-val('rabais')/100);document.getElementById('cTravaux').textContent=fmt(cum);const t1=cum+val('avancesTotales')+val('approTotal')+val('autres1');const t2=val('precedent')+val('avancesRecues')+val('autres2');const t3=t1-t2;const t4=val('remboursement')+val('recupAvance')+val('recupAppro')+val('autres3');const t5=t3-t4;const retenue=t5*val('retenuePct')/100;const t7=t5-retenue;const tva=t7*val('tvaPct')/100;const t9=t7+tva;[['total1',t1],['total2',t2],['total3',t3],['total4',t4],['total5',t5],['total7',t7],['total9',t9]].forEach(([id,n])=>document.getElementById(id).textContent=fmt(n));}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.tab).classList.add('active');projectSync()}));
+document.querySelectorAll('#certificat input[type=number],#decompte input[type=number]').forEach(i=>i.addEventListener('input',()=>{calcDecompte();calcCert()}));
+ids.forEach(id=>document.getElementById(id).addEventListener('input',projectSync));
+function addExample(){if(document.querySelectorAll('#rows tr').length&& !confirm('Remplacer les lignes actuelles par les exemples du modèle ?'))return;document.getElementById('rows').innerHTML='';[
+['4.01','Béton armé dosé à 350 kg/m3 en CPA','','0','0','0','', '0','',''],
+['4a','Poteaux','M3','235.04','0','94.79','','15000','',''],
+['5b','Poutres et chaînage','M3','136.75','0','91.46','','10000','',''],
+['6c','Voile','M3','69.37','0','0','','20000','',''],
+['7d','Escaliers','M3','13.64','0','0','','20000','',''],
+['8e','Dalle pleine','M3','210.98','0','0','','20000','',''],
+['9f','Plancher corps creux','M2','1133.86','0','731.34','','2500','','']
+].forEach(r=>addRow(r));}
+function printPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('printing'));document.getElementById(id).classList.add('printing');window.print();document.getElementById(id).classList.remove('printing')}
+loadAll();if(!document.querySelector('#rows tr'))addExample();projectSync();calcDecompte();calcCert();
 </script>
-</body>
-</html>
+</body></html>
